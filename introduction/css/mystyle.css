@@ -1,3 +1,4 @@
+/* ===== Tokens (change colors here) ===== */
 :root {
   --paper: #f3f0fe;  --ink: #454791;  --ink-soft: #6b6ca3;  --line: rgba(69,71,145,.3);
   --card: #fbfaff;
@@ -24,7 +25,7 @@ img { max-width: 100%; display: block; }
 .hero-nav ul { display: flex; gap: .5rem; list-style: none; padding: 0; flex-wrap: wrap; }
 .hero .pill:hover { background: #f3f0fe; color: #131228; }
 .portrait { justify-self: center; align-self: end; width: min(480px, 90vw); height: 90vh;
-  background: url("PROPAYL.jpeg") center top / cover no-repeat;
+  background: url("PROPAYL.jpeg") center bottom / contain no-repeat;
   -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 98%);
           mask-image: linear-gradient(to bottom, #000 55%, transparent 98%); }
 .name { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 clamp(1rem,4vw,3rem) 4vh; font: 900 clamp(5rem,22vw,20rem)/.82 var(--display); text-transform: uppercase; color: var(--sage); pointer-events: none; z-index: 2; }
@@ -45,11 +46,14 @@ img { max-width: 100%; display: block; }
 .sub { text-align: center; font: .65rem var(--mono); color: var(--ink-soft); }
 
 .stage { display: grid; place-items: center; perspective: 1400px; margin: 2.5rem 0 1rem; touch-action: pan-y; cursor: grab; }
-.slide { grid-area: 1 / 1; width: min(46vw, 560px); aspect-ratio: 4 / 3; border: 0; border-radius: .5rem; background-color: #b8bbd9; background-size: cover; background-position: center; cursor: pointer;
+.slide { grid-area: 1 / 1; width: min(46vw, 560px); aspect-ratio: 4 / 3; border: 0; border-radius: .5rem; position: relative; overflow: hidden; padding: 0; background: #d9d3f5; cursor: pointer;
   /* --o = distance from the active photo (set by JS): 0 = center, ±1 = sides */
   transform: translateX(calc(var(--o) * 108%)) rotateY(calc(var(--o) * -38deg)) scale(calc(1 - var(--abs) * .12));
   opacity: calc(1 - var(--abs) * .35); z-index: calc(10 - var(--abs));
   transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity .6s; box-shadow: 0 20px 50px rgba(69,71,145,.28); }
+.slide::before, .slide::after { content: ""; position: absolute; inset: 0; background: var(--img) center / cover no-repeat; }
+.slide::before { filter: blur(22px) brightness(.95); transform: scale(1.25); }   /* soft backdrop */
+.slide::after { background-size: contain; }                                       /* the whole photo, uncropped */
 .slide[data-far] { opacity: 0; pointer-events: none; }
 .controls { display: flex; flex-direction: column; align-items: center; gap: .8rem; padding-bottom: 3rem; font: .7rem var(--mono); }
 .row { display: flex; align-items: center; gap: 1.2rem; }
@@ -64,7 +68,7 @@ section.block { padding: clamp(3rem,9vw,7rem) clamp(1rem,4vw,3rem); border-top: 
 .lead { color: var(--ink-soft); max-width: 60ch; margin: 1rem 0 1.5rem; }
 
 .profile { display: grid; grid-template-columns: minmax(160px, 260px) 1fr; gap: clamp(1.5rem,5vw,4rem); align-items: start; }
-.pfp { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .5rem; }
+.pfp { width: 100%; height: auto; border-radius: .5rem; }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: .8rem 2rem; }
 dt { font: .75rem var(--mono); color: var(--ink-soft); padding-top: .25rem; }
 dd { font: 500 1.15rem var(--serif); }
@@ -74,14 +78,24 @@ dd { font: 500 1.15rem var(--serif); }
 .tile h3 { font: 500 1.3rem var(--serif); margin-bottom: .4rem; }
 .tile p { color: var(--ink-soft); }
 
-.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap: .8rem; }
-.photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .4rem; }
+.photos { columns: 3 220px; column-gap: .8rem; }
+.photos img { width: 100%; height: auto; margin-bottom: .8rem; border-radius: .4rem; break-inside: avoid; }
 
 .tags { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; padding: 0; }
 .tags li:not(:has(a)) { border: 1px solid var(--line); border-radius: 999px; padding: .3rem .9rem; font-size: .85rem; }
 
 footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 1.5rem clamp(1rem,4vw,3rem); border-top: 1px solid var(--line); font: .65rem var(--mono); }
 footer nav { display: flex; gap: 1.5rem; }
+
+.bio { font: 500 clamp(1.2rem,2.4vw,1.6rem)/1.5 var(--serif); max-width: 46ch; margin-bottom: 2.5rem; }
+.sub-h { font: 500 1.4rem var(--serif); margin: 3rem 0 1rem; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap: 1rem; }
+.fact { border-top: 1px solid var(--line); padding-top: .6rem; font-size: .9rem; color: var(--ink-soft); }
+.fact b { display: block; color: var(--ink); font-size: 1rem; }
+.timeline { list-style: none; padding: 0; max-width: 700px; margin-top: 2rem; }
+.timeline li { display: grid; grid-template-columns: 7rem 1fr; gap: 1.5rem; padding: 1.2rem 0; border-top: 1px solid var(--line); }
+.timeline time { font: .75rem var(--mono); color: var(--ink-soft); padding-top: .25rem; }
+.timeline b { display: block; font: 500 1.2rem var(--serif); }
 
 /* ===== Music player ===== */
 .player { position: fixed; right: 1.25rem; bottom: 1.25rem; width: 280px; background: #454791; color: #f3f0fe; border-radius: .9rem; padding: .9rem 1rem; z-index: 50; box-shadow: 0 12px 40px rgba(0,0,0,.3); font: .6rem var(--mono); }
@@ -106,12 +120,17 @@ footer nav { display: flex; gap: 1.5rem; }
 #songForm button:hover, .sotd:hover { background: #f3f0fe; color: #454791; }
 .sotd { width: 100%; margin-top: .5rem; }
 #status { margin-top: .4rem; min-height: 1em; opacity: .85; }
+#queue { list-style: none; padding: 0; margin-top: .6rem; max-height: 7rem; overflow: auto; display: grid; gap: .2rem; }
+#queue button { width: 100%; text-align: left; background: none; border: 0; color: inherit; font: inherit; padding: .3rem .4rem; border-radius: 4px; cursor: pointer; }
+#queue button:hover, #queue button.on { background: rgba(243,240,254,.2); }
+.player { max-height: calc(100vh - 2.5rem); overflow-y: auto; }
 .player.min-on .pmain { display: none; }
 
 /* ===== Responsive ===== */
 @media (max-width: 760px) {
   .slide { width: 70vw; }
   .profile { grid-template-columns: 1fr; }
+  .timeline li { grid-template-columns: 1fr; gap: .2rem; }
   .tagline { align-self: start; justify-self: start; margin: 6rem 0 0 1rem; }
   .player { width: 230px; }
 }
