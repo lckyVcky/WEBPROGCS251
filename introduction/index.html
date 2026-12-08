@@ -1,35 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Name – Personal Page</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Figtree:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&family=Space+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="mystyle.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>˚₊‧꒰ა personal profile ໒꒱‧₊˚</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Figtree:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/mystyle.css?version=1">
 </head>
 <body id="top">
 
+<!-- ========== SCREEN 1: HERO ========== -->
 <div class="hero">
   <header class="hero-nav">
     <ul>
       <li><a class="pill" href="#about">About me</a></li>
-      <li><a class="pill" href="#journey">Journey</a></li>
-      <li><a class="pill" href="#skills">Skills</a></li>
+      <li><a class="pill" href="#school">School</a></li>
+      <li><a class="pill" href="#friends">Friends</a></li>
+      <li><a class="pill" href="#hobbies">Hobbies</a></li>
     </ul>
     <a class="pill" href="#contact">Contact</a>
   </header>
-  <div class="portrait" role="img" aria-label="Portrait of me"></div>
-  <h1 class="name"><span>Your</span><span>Name</span></h1>
-  <p class="tagline">Computer Science student &amp; future developer</p>
+  <div class="portrait" role="img" aria-label="Veolia Iram"></div>
+  <h1 class="name"><span>Veolia</span><span>Iram</span></h1>
+  <p class="tagline">Computer Science student, gamer &amp; baker</p>
   <a class="scroll-hint" href="#explore">Scroll down ↓</a>
 </div>
 
 <main>
+<!-- ========== SCREEN 2: EXPLORE (photo carousel) ========== -->
 <section class="explore" id="explore">
   <div class="topbar">
-    <div class="who">Your Name<small>Computer Science Student<br>Your focus area</small></div>
+    <div class="who">Veolia Iram<small>Computer Science Student<br>Cybersecurity &amp; Forensics</small></div>
     <div class="right">
       <button class="pill" id="themeBtn" type="button">Dark mode</button>
       <a class="pill" href="#about">About me ↗</a>
@@ -41,73 +44,104 @@
   <p class="sub">A little bit of everything that makes me, me.</p>
 
   <div class="stage" id="stage" aria-roledescription="carousel">
-    <button class="slide" type="button" aria-label="Photo 1" style="background-image:url(images/pic1.jpg), linear-gradient(135deg,#8588bf,#454791)"></button>
-    <button class="slide" type="button" aria-label="Photo 2" style="background-image:url(images/pic2.jpg), linear-gradient(135deg,#a374fa,#5b3fc4)"></button>
-    <button class="slide" type="button" aria-label="Photo 3" style="background-image:url(images/pic3.jpg), linear-gradient(135deg,#9fa3cc,#6b6ca3)"></button>
-    <button class="slide" type="button" aria-label="Photo 4" style="background-image:url(images/pic4.jpg), linear-gradient(135deg,#c9a3f9,#8a5fe0)"></button>
-    <button class="slide" type="button" aria-label="Photo 5" style="background-image:url(images/pic5.jpg), linear-gradient(135deg,#9174f5,#454791)"></button>
-    <button class="slide" type="button" aria-label="Photo 6" style="background-image:url(images/pic6.jpg), linear-gradient(135deg,#b8bbd9,#6b6ca3)"></button>
-    <button class="slide" type="button" aria-label="Photo 7" style="background-image:url(images/pic7.jpg), linear-gradient(135deg,#a98ff5,#5a47b8)"></button>
-    <button class="slide" type="button" aria-label="Photo 8" style="background-image:url(images/pic8.jpg), linear-gradient(135deg,#c3b5f0,#8588bf)"></button>
-    <button class="slide" type="button" aria-label="Photo 9" style="background-image:url(images/pic9.jpg), linear-gradient(135deg,#8f7af0,#3e3a8a)"></button>
-    <button class="slide" type="button" aria-label="Photo 10" style="background-image:url(images/pic10.jpg), linear-gradient(135deg,#d0b4fb,#9174f5)"></button>
+    <button class="slide" type="button" aria-label="Photo 1" style="background-image:url(ME1.jpeg)"></button>
+    <button class="slide" type="button" aria-label="Photo 2" style="background-image:url(ME2.jpeg)"></button>
+    <button class="slide" type="button" aria-label="Photo 3" style="background-image:url(ME3.jpeg)"></button>
+    <button class="slide" type="button" aria-label="Photo 4" style="background-image:url(ME4.jpeg)"></button>
+    <button class="slide" type="button" aria-label="Photo 5" style="background-image:url(MECORE1.jpeg)"></button>
+    <button class="slide" type="button" aria-label="Photo 6" style="background-image:url(MECORE2.jpeg)"></button>
+    <button class="slide" type="button" aria-label="Photo 7" style="background-image:url(MECORE3.jpeg)"></button>
   </div>
 
   <div class="controls">
     <div class="row">
       <button id="prev" type="button" aria-label="Previous">←</button>
-      <span id="count">01 / 10</span>
+      <span id="count">01 / 07</span>
       <button id="next" type="button" aria-label="Next">→</button>
     </div>
     <div class="dots" id="dots"></div>
     <span>DRAG, SCROLL OR USE THE ARROWS TO EXPLORE</span>
   </div>
-  </section>
+</section>
 
+<!-- ========== ABOUT ========== -->
 <section class="block" id="about">
   <h2>About me</h2>
-  <div class="about">
-    <p style="color:inherit;font:500 1.4rem/1.4 var(--serif)">Write one big sentence that sums you up.</p>
-    <div>
-      <p>Two or three sentences about who you are, what you study, and what you love doing outside of school.</p>
-      <p>One more about what you want to learn or build next.</p>
-      <div class="facts">
-        <div class="fact"><b>Your school</b>Your course</div>
-        <div class="fact"><b>Your city</b>Where you're based</div>
-        <div class="fact"><b>Your hobby</b>What you do for fun</div>
-      </div>
-    </div>
+  <div class="profile">
+    <img class="pfp" src="PROPAYL.jpeg" alt="Veolia Iram">
+    <dl>
+      <dt>Name</dt><dd>Veolia Iram</dd>
+      <dt>Nickname</dt><dd>Olah</dd>
+      <dt>Birthday</dt><dd>02/10/08</dd>
+      <dt>Age</dt><dd>18</dd>
+      <dt>School</dt><dd>Asia Pacific College</dd>
+      <dt>Socials</dt><dd><a href="https://github.com/lckyVcky">GitHub: LckyVcky</a></dd>
+    </dl>
   </div>
 </section>
 
-<section class="block" id="journey">
-  <h2>Education</h2>
-  <ol class="timeline">
-    <li><time>2022 – now</time><div><b>University name</b>BS Computer Science</div></li>
-    <li><time>2020 – 2022</time><div><b>Senior high school</b>Strand or track</div></li>
-    <li><time>2016 – 2020</time><div><b>Junior high school</b>Highlights, awards</div></li>
-  </ol>
+<!-- ========== SCHOOL ========== -->
+<section class="block" id="school">
+  <h2>School &amp; course</h2>
+  <div class="grid2">
+    <article class="tile"><h3>My school</h3><p>Asia Pacific College (APC), Makati</p></article>
+    <article class="tile"><h3>My course</h3><p>Bachelor of Science in Computer Science, specialization in Cybersecurity and Forensics</p></article>
+  </div>
 </section>
 
-<section class="block" id="skills">
-  <h2>Projects &amp; skills</h2>
-  <div class="grid3">
-    <article class="tile"><h3>Project one</h3><p>One line about what it does and what you used.</p></article>
-    <article class="tile"><h3>Project two</h3><p>One line about what it does and what you used.</p></article>
-    <article class="tile"><h3>Project three</h3><p>One line about what it does and what you used.</p></article>
+<!-- ========== FRIENDS ========== -->
+<section class="block" id="friends">
+  <h2>Friends</h2>
+  <p class="lead">biepeps</p>
+  <div class="photos">
+    <img src="KASIN2.jpeg" alt="Friends" loading="lazy">
+    <img src="BIEPEP2.jpeg" alt="Friends" loading="lazy">
+    <img src="LITH.jpeg" alt="Friends" loading="lazy">
+    <img src="FRIEND%202.jpeg" alt="Friends" loading="lazy">
+    <img src="KASIN1.jpeg" alt="Friends" loading="lazy">
+    <img src="BIEPEP1.jpeg" alt="Friends" loading="lazy">
+    <img src="BIEPEP3.jpeg" alt="Friends" loading="lazy">
+    <img src="YUMI.jpeg" alt="Friends" loading="lazy">
   </div>
-  <div class="chips">
-    <span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">Flexbox</span>
-    <span class="pill">Grid</span><span class="pill">JavaScript</span><span class="pill">Git</span>
+</section>
+
+<!-- ========== HOBBIES ========== -->
+<section class="block" id="hobbies">
+  <h2>Hobbies</h2>
+  <ul class="tags">
+    <li>Games</li><li>Reading</li><li>Watch anime</li><li>Baking</li><li>Cooking</li>
+  </ul>
+  <p class="lead">Games I play: Mobile Legends, NTE, Wuthering Waves, Arknights: Endfield</p>
+  <div class="photos">
+    <img src="EMEL1.jpeg" alt="Mobile Legends" loading="lazy">
+    <img src="EMEL2.jpeg" alt="Mobile Legends" loading="lazy">
+    <img src="EMEL3.jpeg" alt="Mobile Legends" loading="lazy">
+    <img src="NTE1.jpeg" alt="Neverness to Everness" loading="lazy">
+    <img src="WUWA1.jpeg" alt="Wuthering Waves" loading="lazy">
+    <img src="ARBI1.jpeg" alt="Roblox" loading="lazy">
+    <img src="HABI1.jpeg" alt="Gacha" loading="lazy">
+    <img src="HABI2.jpeg" alt="Gachiakuta" loading="lazy">
+    <img src="ANIME1.jpeg" alt="Manga" loading="lazy">
   </div>
+</section>
+
+<!-- ========== MUSIC ========== -->
+<section class="block" id="music">
+  <h2>Favorite music</h2>
+  <ul class="tags">
+    <li><a class="pill" href="https://youtube.com/playlist?list=PLE58pjGTshOk51kEte8X0EtuM2rY92ypg&si=MX_7mDA2Ka53Jmyu" target="_blank" rel="noopener">Fave study playlist</a></li>
+    <li><a class="pill" href="https://youtube.com/playlist?list=RD0ijm2Xui5N8&playnext=1&si=fg5oV553G4gl4o8L" target="_blank" rel="noopener">Ain't in LA : Adela</a></li>
+    <li><a class="pill" href="https://youtu.be/kBvCCRnp8ZM?si=wYu_2Fuv2nM7wk-4" target="_blank" rel="noopener">Love Options : BESTie</a></li>
+  </ul>
 </section>
 </main>
 
 <footer id="contact">
-  <span>DESIGNED &amp; DEVELOPED BY YOU.</span>
-  <nav><a href="https://instagram.com/">Instagram ↗</a><a href="https://facebook.com/">Facebook ↗</a><a href="https://github.com/">GitHub ↗</a></nav>
+  <span>DESIGNED &amp; DEVELOPED BY VEOLIA IRAM.</span>
+  <nav><a href="https://github.com/lckyVcky">GitHub ↗</a></nav>
 </footer>
 
+<!-- ========== MUSIC PLAYER ========== -->
 <aside class="player" id="player" aria-label="Music player">
   <header><span>♫ MY LITTLE SOUNDTRACK</span><button class="min" id="minBtn" type="button" aria-label="Minimize">–</button></header>
   <div class="pmain">
@@ -136,7 +170,7 @@
 </aside>
 
 <script>
-
+/* ---- 3D photo carousel ---- */
 const slides = [...document.querySelectorAll(".slide")];
 const dots = document.getElementById("dots");
 const count = document.getElementById("count");
@@ -146,10 +180,10 @@ slides.forEach(() => dots.appendChild(document.createElement("i")));
 
 function render() {
   slides.forEach((s, i) => {
-    const o = i - cur;                                    
+    const o = i - cur;                                    // distance from the active photo
     s.style.setProperty("--o", Math.max(-2, Math.min(2, o)));
     s.style.setProperty("--abs", Math.min(Math.abs(o), 2));
-    s.toggleAttribute("data-far", Math.abs(o) > 2);       
+    s.toggleAttribute("data-far", Math.abs(o) > 2);       // hide photos far away
     s.tabIndex = o === 0 ? 0 : -1;
   });
   [...dots.children].forEach((d, i) => d.classList.toggle("on", i === cur));
@@ -159,9 +193,9 @@ const go = n => { cur = Math.max(0, Math.min(slides.length - 1, n)); render(); }
 
 document.getElementById("next").onclick = () => go(cur + 1);
 document.getElementById("prev").onclick = () => go(cur - 1);
-slides.forEach((s, i) => s.addEventListener("click", () => go(i)));   
+slides.forEach((s, i) => s.addEventListener("click", () => go(i)));
 document.addEventListener("keydown", e => {
-  if (e.target.tagName === "INPUT") return;                          
+  if (e.target.tagName === "INPUT") return;               // don't steal arrows from the song box
   if (e.key === "ArrowRight") go(cur + 1);
   if (e.key === "ArrowLeft") go(cur - 1);
 });
@@ -173,7 +207,6 @@ stage.addEventListener("pointerup", e => {
   if (x0 !== null && Math.abs(e.clientX - x0) > 50) go(cur + (e.clientX < x0 ? 1 : -1));
   x0 = null;
 });
-
 let wheelLock = false;
 stage.addEventListener("wheel", e => {
   if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && !wheelLock) {
@@ -182,6 +215,7 @@ stage.addEventListener("wheel", e => {
 }, { passive: true });
 render();
 
+/* ---- Theme toggle ---- */
 const root = document.documentElement, tb = document.getElementById("themeBtn");
 tb.onclick = () => {
   const dark = root.dataset.theme !== "dark";
@@ -189,18 +223,17 @@ tb.onclick = () => {
   tb.textContent = dark ? "Light mode" : "Dark mode";
 };
 
-
+/* ---- Music player (free iTunes Search API, 30-second previews) ---- */
 const $ = id => document.getElementById(id);
 const player = $("player"), audio = $("audio"), playBtn = $("playBtn"), prog = $("prog");
 const statusEl = $("status");
 
-const playlist = [
+const playlist = [                       // add your own search terms here
+  "Love Options BESTie",
+  "Ain't in LA Adela",
   "High School in Jakarta NIKI",
-  "Golden Hour JVKE",
-  "Sunflower Post Malone",
 ];
 let idx = 0;
-
 
 function songOfTheDayIndex() {
   const start = new Date(new Date().getFullYear(), 0, 0);
@@ -218,7 +251,6 @@ async function findSong(term) {
   return { title: t.trackName, artist: t.artistName, url: t.previewUrl, art: t.artworkUrl100 };
 }
 
-// 4) Load it into the player (and optionally play)
 async function loadSong(term, autoplay = false) {
   statusEl.textContent = "Searching…";
   try {
@@ -230,18 +262,16 @@ async function loadSong(term, autoplay = false) {
     statusEl.textContent = "30-second preview";
     if (autoplay) await audio.play();
   } catch (err) {
-    // browsers may block play() until you click something; err.name tells us
     statusEl.textContent = err.name === "NotAllowedError" ? "Tap ▶ to play" : "Couldn't load that song";
   }
 }
-
 
 playBtn.onclick = () => audio.paused ? audio.play().catch(() => {}) : audio.pause();
 $("nextSong").onclick = () => { idx = (idx + 1) % playlist.length; loadSong(playlist[idx], true); };
 $("prevSong").onclick = () => { idx = (idx - 1 + playlist.length) % playlist.length; loadSong(playlist[idx], true); };
 $("sotd").onclick = () => { idx = songOfTheDayIndex(); loadSong(playlist[idx], true); };
 $("songForm").addEventListener("submit", e => {
-  e.preventDefault();                       
+  e.preventDefault();
   const term = $("songInput").value.trim();
   if (!term) return;
   playlist.push(term); idx = playlist.length - 1;
@@ -251,7 +281,6 @@ $("songForm").addEventListener("submit", e => {
 $("vol").oninput = e => audio.volume = e.target.value / 100;
 $("bar").onclick = e => { if (audio.duration) audio.currentTime = e.offsetX / $("bar").clientWidth * audio.duration; };
 $("minBtn").onclick = () => player.classList.toggle("min-on");
-
 
 const fmt = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
 audio.onplay  = () => { player.classList.add("playing"); playBtn.textContent = "❚❚"; };
@@ -265,7 +294,7 @@ audio.onended = () => $("nextSong").click();
 
 audio.volume = 0.5;
 idx = songOfTheDayIndex();
-loadSong(playlist[idx]);                    
+loadSong(playlist[idx]);                 
 </script>
 </body>
 </html>
