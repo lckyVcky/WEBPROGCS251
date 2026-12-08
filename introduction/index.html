@@ -44,13 +44,13 @@
   <p class="sub">A little bit of everything that makes me, me.</p>
 
   <div class="stage" id="stage" aria-roledescription="carousel">
-    <button class="slide" type="button" aria-label="Photo 1" style="background-image:url(ME1.jpeg)"></button>
-    <button class="slide" type="button" aria-label="Photo 2" style="background-image:url(ME2.jpeg)"></button>
-    <button class="slide" type="button" aria-label="Photo 3" style="background-image:url(ME3.jpeg)"></button>
-    <button class="slide" type="button" aria-label="Photo 4" style="background-image:url(ME4.jpeg)"></button>
-    <button class="slide" type="button" aria-label="Photo 5" style="background-image:url(MECORE1.jpeg)"></button>
-    <button class="slide" type="button" aria-label="Photo 6" style="background-image:url(MECORE2.jpeg)"></button>
-    <button class="slide" type="button" aria-label="Photo 7" style="background-image:url(MECORE3.jpeg)"></button>
+    <button class="slide" type="button" aria-label="Photo 1" style="--img:url(ME1.jpeg)"></button>
+    <button class="slide" type="button" aria-label="Photo 2" style="--img:url(ME2.jpeg)"></button>
+    <button class="slide" type="button" aria-label="Photo 3" style="--img:url(ME3.jpeg)"></button>
+    <button class="slide" type="button" aria-label="Photo 4" style="--img:url(ME4.jpeg)"></button>
+    <button class="slide" type="button" aria-label="Photo 5" style="--img:url(MECORE1.jpeg)"></button>
+    <button class="slide" type="button" aria-label="Photo 6" style="--img:url(MECORE2.jpeg)"></button>
+    <button class="slide" type="button" aria-label="Photo 7" style="--img:url(MECORE3.jpeg)"></button>
   </div>
 
   <div class="controls">
@@ -67,6 +67,7 @@
 <!-- ========== ABOUT ========== -->
 <section class="block" id="about">
   <h2>About me</h2>
+  <p class="bio">Hi, I'm Veolia, but you can call me Olah. I'm a Computer Science student at Asia Pacific College in Makati, specializing in Cybersecurity and Forensics. When I'm not studying, I'm gaming, watching anime, reading, or baking and cooking something.</p>
   <div class="profile">
     <img class="pfp" src="PROPAYL.jpeg" alt="Veolia Iram">
     <dl>
@@ -75,9 +76,24 @@
       <dt>Birthday</dt><dd>02/10/08</dd>
       <dt>Age</dt><dd>18</dd>
       <dt>School</dt><dd>Asia Pacific College</dd>
+      <dt>Course</dt><dd>BS Computer Science</dd>
+      <dt>Focus</dt><dd>Cybersecurity &amp; Forensics</dd>
       <dt>Socials</dt><dd><a href="https://github.com/lckyVcky">GitHub: LckyVcky</a></dd>
     </dl>
   </div>
+
+  <h3 class="sub-h">Quick facts</h3>
+  <div class="facts">
+    <div class="fact"><b>Favorite games</b>Mobile Legends, Wuthering Waves, NTE, Arknights: Endfield</div>
+    <div class="fact"><b>In the kitchen</b>Baking and cooking</div>
+    <div class="fact"><b>Watching &amp; reading</b>Anime and manga</div>
+    <div class="fact"><b>Currently learning</b>Web programming (HTML, CSS, JavaScript)</div>
+  </div>
+
+  <h3 class="sub-h">Skills &amp; tools</h3>
+  <ul class="tags">
+    <li>HTML</li><li>CSS</li><li>Flexbox</li><li>Grid</li><li>JavaScript</li><li>Git &amp; GitHub</li>
+  </ul>
 </section>
 
 <!-- ========== SCHOOL ========== -->
@@ -87,6 +103,10 @@
     <article class="tile"><h3>My school</h3><p>Asia Pacific College (APC), Makati</p></article>
     <article class="tile"><h3>My course</h3><p>Bachelor of Science in Computer Science, specialization in Cybersecurity and Forensics</p></article>
   </div>
+  <ol class="timeline">
+    <li><time>2026 – now</time><div><b>Asia Pacific College</b>BS Computer Science, Cybersecurity and Forensics</div></li>
+    <!-- add more: <li><time>years</time><div><b>School name</b>strand or details</div></li> -->
+  </ol>
 </section>
 
 <!-- ========== FRIENDS ========== -->
@@ -164,6 +184,7 @@
       <button type="submit">Play</button>
     </form>
     <button class="sotd" id="sotd" type="button">★ Song of the day</button>
+    <ul id="queue" aria-label="Playlist"></ul>
     <p id="status" aria-live="polite"></p>
   </div>
   <audio id="audio" preload="none"></audio>
@@ -228,10 +249,10 @@ const $ = id => document.getElementById(id);
 const player = $("player"), audio = $("audio"), playBtn = $("playBtn"), prog = $("prog");
 const statusEl = $("status");
 
-const playlist = [                       // add your own search terms here
+// YOUR SONGS: write "song name + artist" for each one, in quotes, separated by commas
+const playlist = [
   "Love Options BESTie",
   "Ain't in LA Adela",
-  "High School in Jakarta NIKI",
 ];
 let idx = 0;
 
@@ -251,7 +272,23 @@ async function findSong(term) {
   return { title: t.trackName, artist: t.artistName, url: t.previewUrl, art: t.artworkUrl100 };
 }
 
+function renderQueue() {                  // draws the clickable song list
+  const list = $("queue");
+  list.innerHTML = "";
+  playlist.forEach((term, i) => {
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = term;
+    if (i === idx) btn.className = "on";
+    btn.onclick = () => { idx = i; loadSong(term, true); };
+    li.appendChild(btn);
+    list.appendChild(li);
+  });
+}
+
 async function loadSong(term, autoplay = false) {
+  renderQueue();
   statusEl.textContent = "Searching…";
   try {
     const song = await findSong(term);
@@ -294,7 +331,7 @@ audio.onended = () => $("nextSong").click();
 
 audio.volume = 0.5;
 idx = songOfTheDayIndex();
-loadSong(playlist[idx]);                 
+loadSong(playlist[idx]);                 // loads today's song, waits for you to press play
 </script>
 </body>
 </html>
