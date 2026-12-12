@@ -1,342 +1,168 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>˚₊‧꒰ა personal profile ໒꒱‧₊˚</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Figtree:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&family=Space+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/mystyle.css?version=1">
-</head>
-<body id="top">
+<!-- ===== ADD-ONS: paste all of this right before </body> (this one has everything) ===== -->
+<style>
+.banner { overflow: hidden; background: #b8aaf0; color: #131228; padding: .6rem 0; font: .8rem var(--mono); white-space: nowrap; }
+.track { display: flex; width: max-content; animation: slide 30s linear infinite; }  /* lower = faster */
+.track > div { display: flex; }
+.track span::after { content: "✦"; margin: 0 1.5rem; }
+.banner:hover .track { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(-50%); } }
 
+.letter { margin-top: 1.25rem; max-width: 40ch; padding: 1.5rem; background: var(--card); border: 1px dashed var(--ink); border-radius: .5rem; font: italic 500 1.3rem/1.5 var(--serif); }
+#fbForm { display: grid; gap: .7rem; max-width: 460px; justify-items: start; }
+#fbForm input, #fbForm textarea { width: 100%; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--card); color: var(--ink); font: inherit; }
 
-<div class="hero">
-  <header class="hero-nav">
-    <ul>
-      <li><a class="pill" href="#about">About me</a></li>
-      <li><a class="pill" href="#school">School</a></li>
-      <li><a class="pill" href="#friends">Friends</a></li>
-      <li><a class="pill" href="#hobbies">Hobbies</a></li>
-    </ul>
-    <a class="pill" href="#contact">Contact</a>
-  </header>
-  <div class="portrait" role="img" aria-label="Veolia Iram"></div>
-  <h1 class="name"><span>Veolia</span><span>Iram</span></h1>
-  <p class="tagline">Computer Science student, gamer &amp; baker</p>
-  <a class="scroll-hint" href="#explore">Scroll down ↓</a>
-</div>
-
-<main>
-
-<section class="explore" id="explore">
-  <div class="topbar">
-    <div class="who">Veolia Iram<small>Computer Science Student<br>Cybersecurity &amp; Forensics</small></div>
-    <div class="right">
-      <button class="pill" id="themeBtn" type="button">Dark mode</button>
-      <a class="pill" href="#about">About me ↗</a>
-    </div>
-  </div>
-
-  <p class="eyebrow">A PERSONAL COLLECTION — 2026</p>
-  <h2 class="big">Explore my <em>world.</em></h2>
-  <p class="sub">use the buttons or swipe through the pics <3</p>
-
-  <div class="stage" id="stage" aria-roledescription="carousel">
-    <button class="slide" type="button" aria-label="Photo 1" style="--img:url(../ME1.jpeg)"></button>
-    <button class="slide" type="button" aria-label="Photo 2" style="--img:url(../ME2.jpeg)"></button>
-    <button class="slide" type="button" aria-label="Photo 3" style="--img:url(../ME3.jpeg)"></button>
-    <button class="slide" type="button" aria-label="Photo 4" style="--img:url(../ME4.jpeg)"></button>
-    <button class="slide" type="button" aria-label="Photo 5" style="--img:url(../WONYO1.jpeg)"></button>
-    <button class="slide" type="button" aria-label="Photo 6" style="--img:url(../wonwoo1.jpeg)"></button>
-    <button class="slide" type="button" aria-label="Photo 7" style="--img:url(../MECORE3.jpeg)"></button>
-  </div>
-
-  <div class="controls">
-    <div class="row">
-      <button id="prev" type="button" aria-label="Previous"></button>
-      <span id="count">01 / 07</span>
-      <button id="next" type="button" aria-label="Next"></button>
-    </div>
-    <div class="dots" id="dots"></div>
-    <span>DRAG, SCROLL OR USE THE ARROWS TO EXPLORE</span>
-  </div>
-</section>
-
-<section class="block" id="about">
-  <h2>About me</h2>
-  <p class="bio">Hi, I'm Veolia, but you can call me Olah. I'm a Computer Science student at Asia Pacific College in Makati, specializing in Cybersecurity and Forensics. When I'm not studying, I'm gaming, watching anime, reading, or baking and cooking something.</p>
-  <div class="profile">
-    <img class="pfp" src="PIC.jpeg" alt="Veolia Iram">
-    <dl>
-      <dt>Name</dt><dd>Veolia Iram</dd>
-      <dt>Nickname</dt><dd>Olah</dd>
-      <dt>Birthday</dt><dd>02/10/08</dd>
-      <dt>Age</dt><dd>18</dd>
-      <dt>School</dt><dd>Asia Pacific College</dd>
-      <dt>Course</dt><dd>BS Computer Science</dd>
-      <dt>Focus</dt><dd>Cybersecurity &amp; Forensics</dd>
-      <dt>Socials</dt><dd><a href="https://github.com/lckyVcky">GitHub: LckyVcky</a></dd>
-    </dl>
-  </div>
-
-  <h3 class="sub-h">Quick facts</h3>
-  <div class="facts">
-    <div class="fact"><b>Favorite games</b>Mobile Legends, Wuthering Waves, NTE, Arknights: Endfield</div>
-    <div class="fact"><b>Stress Reliever</b>Baking and cooking</div>
-    <div class="fact"><b>Watching &amp; reading</b>Anime and manga</div>
-    <div class="fact"><b>Currently learning</b>Web programming (HTML, CSS, JavaScript)</div>
-  </div>
-
-  <h3 class="sub-h">Skills &amp; tools</h3>
-  <ul class="tags">
-    <li>HTML</li><li>CSS</li><li>Flexbox</li><li>Grid</li><li>JavaScript</li><li>Git &amp; GitHub</li>
-  </ul>
-</section>
-
-<section class="block" id="school">
-  <h2>School &amp; course</h2>
-  <div class="grid2">
-    <article class="tile"><h3>My school</h3><p>Asia Pacific College (APC), Makati</p></article>
-    <article class="tile"><h3>My course</h3><p>Bachelor of Science in Computer Science, specialization in Cybersecurity and Forensics</p></article>
-  </div>
-  <ol class="timeline">
-    <li><time>2026 – now</time><div><b>Asia Pacific College</b>BS Computer Science, Cybersecurity and Forensics</div></li>
-  
-  </ol>
-</section>
-
-<section class="block" id="friends">
-  <h2>Friends</h2>
-  <p class="lead">biepeps</p>
-  <div class="photos">
-    <img src="KASIN2.jpeg" alt="Friends" loading="lazy">
-    <img src="BIEPEP2.jpeg" alt="Friends" loading="lazy">
-    <img src="LITH.jpeg" alt="Friends" loading="lazy">
-    <img src="FRIEND%202.jpeg" alt="Friends" loading="lazy">
-    <img src="KASIN1.jpeg" alt="Friends" loading="lazy">
-    <img src="BIEPEP1.jpeg" alt="Friends" loading="lazy">
-    <img src="BIEPEP3.jpeg" alt="Friends" loading="lazy">
-    <img src="YUMI.jpeg" alt="Friends" loading="lazy">
-  </div>
-</section>
-
-<section class="block" id="hobbies">
-  <h2>Hobbies</h2>
-  <ul class="tags">
-    <li>Games</li><li>Reading</li><li>Watch anime</li><li>Baking</li><li>Cooking</li>
-  </ul>
-  <p class="lead">Games I play: Mobile Legends, NTE, Wuthering Waves, Arknights: Endfield</p>
-  <div class="photos">
-    <img src="EMEL1.jpeg" alt="Mobile Legends" loading="lazy">
-    <img src="EMEL2.jpeg" alt="Mobile Legends" loading="lazy">
-    <img src="EMEL3.jpeg" alt="Mobile Legends" loading="lazy">
-    <img src="NTE1.jpeg" alt="Neverness to Everness" loading="lazy">
-    <img src="WUWA1.jpeg" alt="Wuthering Waves" loading="lazy">
-    <img src="ARBI1.jpeg" alt="Roblox" loading="lazy">
-    <img src="HABI1.jpeg" alt="Gacha" loading="lazy">
-    <img src="HABI2.jpeg" alt="Gachiakuta" loading="lazy">
-    <img src="ANIME1.jpeg" alt="Manga" loading="lazy">
-  </div>
-</section>
-
-<section class="block" id="music">
-  <h2>⋆˚｡⋆୨୧˚ 𝓂𝓎 𝓅𝓁𝒶𝓎𝓁𝒾𝓈𝓉 ˚୨୧⋆｡˚⋆</h2>
-  <ul class="tags">
-    <li><a class="pill" href="https://youtube.com/playlist?list=PLE58pjGTshOk51kEte8X0EtuM2rY92ypg&si=MX_7mDA2Ka53Jmyu" target="_blank" rel="noopener">Fave study playlist</a></li>
-    <li><a class="pill" href="https://youtube.com/playlist?list=RD0ijm2Xui5N8&playnext=1&si=fg5oV553G4gl4o8L" target="_blank" rel="noopener">SNAKESSKIN : IVE</a></li>
-    <li><a class="pill" href="https://youtu.be/kBvCCRnp8ZM?si=wYu_2Fuv2nM7wk-4" target="_blank" rel="noopener">Love Options : BESTie</a></li>
-    <li><a class="pill" href="https://youtu.be/vL4y-ZuKzZs?si=BIDTy_LJUg6bQ9_U" target="_blank" rel="noopener">Looks Can Kill : IVE</a></li>
-    <li><a class="pill" href="https://youtu.be/9qkpcLK422o?si=Kn9mv4m59I4qO4sF" target="_blank" rel="noopener">BANG BANG : IVE</a></li>
-    <li><a class="pill" href="https://youtu.be/1Lmy7qwmSMc?si=KWXclTCYA9ka8sTK" target="_blank" rel="noopener">BLACKHOLE : IVE</a></li>
-    <li><a class="pill" href="https://youtu.be/07EzMbVH3QE?si=21SFdcaAH3A-r4dy" target="_blank" rel="noopener">ATTITUDE : IVE</a></li>
-    <li><a class="pill" href="https://youtu.be/Y8JFxS1HlDo?si=7P_Ux2bnEiEQ8hGr" target="_blank" rel="noopener">LOVE DIVE : IVE</a></li>
-    <li><a class="pill" href="https://youtu.be/07EzMbVH3QE?si=-g_j1T1YF_aNxOEI" target="_blank" rel="noopener">HEYA : IVE</a></li>
-    
-     
-    
-    
-  </ul>
-</section>
-</main>
-
-<footer id="contact">
-  <span>DESIGNED &amp; DEVELOPED BY VEOLIA IRAM.</span>
-  <nav><a href="https://github.com/lckyVcky">GitHub ↗</a></nav>
-</footer>
-
-<!-- ========== MUSIC PLAYER ========== -->
-<aside class="player" id="player" aria-label="Music player">
-  <header><span>♫ MY LITTLE SOUNDTRACK</span><button class="min" id="minBtn" type="button" aria-label="Minimize">–</button></header>
-  <div class="pmain">
-    <div class="pbody">
-      <div class="disc" id="disc"></div>
-      <div class="info">
-        <h4 id="title">Loading…</h4><span id="artist">&nbsp;</span>
-        <div class="ctrl">
-          <button id="prevSong" type="button" aria-label="Previous song">⏮</button>
-          <button class="play" id="playBtn" type="button" aria-label="Play">▶</button>
-          <button id="nextSong" type="button" aria-label="Next song">⏭</button>
-        </div>
-      </div>
-    </div>
-    <div class="bar" id="bar"><i id="prog"></i></div>
-    <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
-    <label class="vol">🔊 <input type="range" id="vol" min="0" max="100" value="50" aria-label="Volume"></label>
-    <form id="songForm">
-      <input id="songInput" placeholder="Song + artist…" aria-label="Search a song">
-      <button type="submit">Play</button>
-    </form>
-    <button class="sotd" id="sotd" type="button">★ Song of the day</button>
-    <ul id="queue" aria-label="Playlist"></ul>
-    <p id="status" aria-live="polite"></p>
-  </div>
-  <audio id="audio" preload="none"></audio>
-</aside>
-
+.glow { position: fixed; top: -110px; left: -110px; width: 220px; height: 220px; border-radius: 50%; pointer-events: none; z-index: 40;
+  background: radial-gradient(circle, rgba(150,130,240,.35), transparent 70%); opacity: 0; transition: opacity .3s; }
+.glow.on { opacity: 1; }
+</style>
 <script>
-/* ---- 3D photo carousel ---- */
-const slides = [...document.querySelectorAll(".slide")];
-const dots = document.getElementById("dots");
-const count = document.getElementById("count");
-const pad = n => String(n).padStart(2, "0");
-let cur = 0;
-slides.forEach(() => dots.appendChild(document.createElement("i")));
-
-function render() {
-  slides.forEach((s, i) => {
-    const o = i - cur;                                    // distance from the active photo
-    s.style.setProperty("--o", Math.max(-2, Math.min(2, o)));
-    s.style.setProperty("--abs", Math.min(Math.abs(o), 2));
-    s.toggleAttribute("data-far", Math.abs(o) > 2);       // hide photos far away
-    s.tabIndex = o === 0 ? 0 : -1;
-  });
-  [...dots.children].forEach((d, i) => d.classList.toggle("on", i === cur));
-  count.textContent = pad(cur + 1) + " / " + pad(slides.length);
-}
-const go = n => { cur = Math.max(0, Math.min(slides.length - 1, n)); render(); };
-
-document.getElementById("next").onclick = () => go(cur + 1);
-document.getElementById("prev").onclick = () => go(cur - 1);
-slides.forEach((s, i) => s.addEventListener("click", () => go(i)));
-document.addEventListener("keydown", e => {
-  if (e.target.tagName === "INPUT") return;               // don't steal arrows from the song box
-  if (e.key === "ArrowRight") go(cur + 1);
-  if (e.key === "ArrowLeft") go(cur - 1);
-});
-
-const stage = document.getElementById("stage");
-let x0 = null;
-stage.addEventListener("pointerdown", e => x0 = e.clientX);
-stage.addEventListener("pointerup", e => {
-  if (x0 !== null && Math.abs(e.clientX - x0) > 50) go(cur + (e.clientX < x0 ? 1 : -1));
-  x0 = null;
-});
-let wheelLock = false;
-stage.addEventListener("wheel", e => {
-  if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && !wheelLock) {
-    wheelLock = true; go(cur + (e.deltaX > 0 ? 1 : -1)); setTimeout(() => wheelLock = false, 500);
-  }
-}, { passive: true });
-render();
-
-/* ---- Theme toggle ---- */
-const root = document.documentElement, tb = document.getElementById("themeBtn");
-tb.onclick = () => {
-  const dark = root.dataset.theme !== "dark";
-  root.dataset.theme = dark ? "dark" : "light";
-  tb.textContent = dark ? "Light mode" : "Dark mode";
-};
-
-/* ---- Music player (free iTunes Search API, 30-second previews) ---- */
-const $ = id => document.getElementById(id);
-const player = $("player"), audio = $("audio"), playBtn = $("playBtn"), prog = $("prog");
-const statusEl = $("status");
-
-// YOUR SONGS: write "song name + artist" for each one, in quotes, separated by commas
-const playlist = [
-  "Love Options BESTie",
-  "Ain't in LA Adela",
+(() => {
+/* ============ EDIT YOUR STUFF HERE ============ */
+const BANNER = [
+  "welcome to my little corner ♡",
+  "currently learning web programming",
+  "go drink some water",
 ];
-let idx = 0;
+const NOTES = [
+  "Hi! Thank you for stopping by. I hope today is kind to you.",
+  "Small progress still counts.",
+  "Take a break. The bug will wait for you.",
+  "You deserve a little treat today.",
+  "If nobody told you yet: you're doing okay.",
+];
+const GLOW_ON = [".hero", "#about", "#friends", "#note"];   // where the cursor shadow appears
+const FORM_URL = "https://formspree.io/f/YOUR_ID";          // paste your own link
+/* ============================================== */
 
-function songOfTheDayIndex() {
-  const start = new Date(new Date().getFullYear(), 0, 0);
-  const dayOfYear = Math.floor((Date.now() - start) / 86400000);
-  return dayOfYear % playlist.length;
-}
+const make = html => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; };
+const hero = document.querySelector(".hero"), main = document.querySelector("main");
 
-async function findSong(term) {
-  const url = "https://itunes.apple.com/search?media=music&entity=song&limit=1&term=" + encodeURIComponent(term);
-  const res = await fetch(url);
-  if (!res.ok) throw new Error("Request failed");
-  const data = await res.json();
-  if (data.results.length === 0) throw new Error("No song found");
-  const t = data.results[0];
-  return { title: t.trackName, artist: t.artistName, url: t.previewUrl, art: t.artworkUrl100 };
-}
-
-function renderQueue() {                  // draws the clickable song list
-  const list = $("queue");
-  list.innerHTML = "";
-  playlist.forEach((term, i) => {
-    const li = document.createElement("li");
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.textContent = term;
-    if (i === idx) btn.className = "on";
-    btn.onclick = () => { idx = i; loadSong(term, true); };
-    li.appendChild(btn);
-    list.appendChild(li);
+/* 1. moving banner (two identical halves = seamless loop) */
+const banner = make('<div class="banner"><div class="track"></div></div>');
+for (let half = 0; half < 2; half++) {
+  const group = make("<div></div>");
+  if (half) group.setAttribute("aria-hidden", "true");
+  for (let r = 0; r < 3; r++) BANNER.forEach(text => {
+    const s = document.createElement("span");
+    s.textContent = text;
+    group.appendChild(s);
   });
+  banner.firstChild.appendChild(group);
 }
+hero.after(banner);
 
-async function loadSong(term, autoplay = false) {
-  renderQueue();
-  statusEl.textContent = "Searching…";
-  try {
-    const song = await findSong(term);
-    audio.src = song.url;
-    $("title").textContent = song.title;
-    $("artist").textContent = song.artist.toUpperCase();
-    $("disc").style.backgroundImage = `url(${song.art})`;
-    statusEl.textContent = "30-second preview";
-    if (autoplay) await audio.play();
-  } catch (err) {
-    statusEl.textContent = err.name === "NotAllowedError" ? "Tap ▶ to play" : "Couldn't load that song";
-  }
-}
+/* 2 + 3. random note and feedback box */
+const section = make(`
+<section class="block" id="note">
+  <h2>A note for you</h2>
+  <button class="pill" id="noteBtn" type="button">Open a note ✉</button>
+  <p class="letter" id="letter" aria-live="polite" hidden></p>
+  <h3 class="sub-h">Leave me a message</h3>
+  <form id="fbForm">
+    <input name="name" placeholder="Your name (optional)" aria-label="Your name">
+    <textarea name="message" rows="4" placeholder="Say something nice, or tell me what to fix" aria-label="Your message" required></textarea>
+    <button class="pill" type="submit">Send message</button>
+    <p id="fbStatus" aria-live="polite"></p>
+  </form>
+</section>`);
+main.appendChild(section);
 
-playBtn.onclick = () => audio.paused ? audio.play().catch(() => {}) : audio.pause();
-$("nextSong").onclick = () => { idx = (idx + 1) % playlist.length; loadSong(playlist[idx], true); };
-$("prevSong").onclick = () => { idx = (idx - 1 + playlist.length) % playlist.length; loadSong(playlist[idx], true); };
-$("sotd").onclick = () => { idx = songOfTheDayIndex(); loadSong(playlist[idx], true); };
-$("songForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const term = $("songInput").value.trim();
-  if (!term) return;
-  playlist.push(term); idx = playlist.length - 1;
-  loadSong(term, true);
-  $("songInput").value = "";
-});
-$("vol").oninput = e => audio.volume = e.target.value / 100;
-$("bar").onclick = e => { if (audio.duration) audio.currentTime = e.offsetX / $("bar").clientWidth * audio.duration; };
-$("minBtn").onclick = () => player.classList.toggle("min-on");
-
-const fmt = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
-audio.onplay  = () => { player.classList.add("playing"); playBtn.textContent = "❚❚"; };
-audio.onpause = () => { player.classList.remove("playing"); playBtn.textContent = "▶"; };
-audio.ontimeupdate = () => {
-  prog.style.width = (audio.currentTime / audio.duration * 100 || 0) + "%";
-  $("cur").textContent = fmt(audio.currentTime);
+let last = -1;
+document.getElementById("noteBtn").onclick = e => {
+  let n;
+  do n = Math.floor(Math.random() * NOTES.length); while (n === last && NOTES.length > 1);
+  last = n;
+  const letter = document.getElementById("letter");
+  letter.textContent = NOTES[n];
+  letter.hidden = false;
+  e.target.textContent = "Open another ✉";
 };
-audio.onloadedmetadata = () => $("dur").textContent = fmt(audio.duration);
-audio.onended = () => $("nextSong").click();
 
-audio.volume = 0.5;
-idx = songOfTheDayIndex();
-loadSong(playlist[idx]);                 // loads today's song, waits for you to press play
+const form = document.getElementById("fbForm"), status = document.getElementById("fbStatus");
+form.addEventListener("keydown", e => e.stopPropagation());   // arrows shouldn't move your carousel
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (FORM_URL.includes("YOUR_ID")) { status.textContent = "The message box isn't set up yet."; return; }
+  status.textContent = "Sending…";
+  try {
+    const res = await fetch(FORM_URL, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+    if (!res.ok) throw new Error();
+    form.reset();
+    status.textContent = "Message sent. Thank you ♡";
+  } catch { status.textContent = "Couldn't send it. Please try again."; }
+});
+
+/* 4. soft shadow that follows the cursor */
+if (matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+  const glow = make('<div class="glow" aria-hidden="true"></div>');
+  document.body.appendChild(glow);
+  let x = 0, y = 0, gx = 0, gy = 0;
+  addEventListener("pointermove", e => {
+    x = e.clientX; y = e.clientY;
+    glow.classList.toggle("on", !!e.target.closest(GLOW_ON.join(",")));
+  });
+  document.documentElement.addEventListener("pointerleave", () => glow.classList.remove("on"));
+  (function follow() {
+    gx += (x - gx) * .12; gy += (y - gy) * .12;
+    glow.style.translate = `${gx}px ${gy}px`;
+    requestAnimationFrame(follow);
+  })();
+}
+})();
 </script>
-</body>
-</html>
+<style>
+.site-foot { display: block; padding: 0; border: 0; font: 400 .9rem var(--body); }
+.connect { margin: clamp(2rem,6vw,4rem) clamp(1rem,8vw,8rem); padding: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem;
+  background: var(--card); border: 2px solid var(--ink); border-left: 12px solid #b8aaf0; box-shadow: 12px 12px 0 #454791; }
+.connect h2 { font: 500 clamp(1.8rem,4vw,2.8rem)/1.2 var(--serif); }
+.connect p { color: var(--ink-soft); max-width: 48ch; }
+.connect .buttons { display: flex; flex-wrap: wrap; gap: .8rem; }
+.foot-dark { background: #23224a; color: #f3f0fe; border-top: 8px solid #b8aaf0; padding: 2.5rem clamp(1rem,8vw,8rem) 6rem; }
+.big-name { font: 900 clamp(3.5rem,13vw,11rem)/1 var(--display); text-transform: uppercase; color: transparent; -webkit-text-stroke: 2px #b8aaf0; }
+.foot-row { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 1.5rem; }
+.foot-row a { color: #d9d3f5; }
+</style>
+<template id="newFooter">
+<footer> ... </footer> with everything below -->
+<style>
+.site-foot { display: block; padding: 0; border: 0; font: 400 .9rem var(--body); }
+.connect { margin: clamp(2rem,6vw,4rem) clamp(1rem,8vw,8rem); padding: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem;
+  background: var(--card); border: 2px solid var(--ink); border-left: 12px solid #b8aaf0; box-shadow: 12px 12px 0 #454791; }
+.connect h2 { font: 500 clamp(1.8rem,4vw,2.8rem)/1.2 var(--serif); }
+.connect p { color: var(--ink-soft); max-width: 48ch; }
+.connect .buttons { display: flex; flex-wrap: wrap; gap: .8rem; }
+.foot-dark { background: #23224a; color: #f3f0fe; border-top: 8px solid #b8aaf0; padding: 2.5rem clamp(1rem,8vw,8rem) 6rem; }
+.big-name { font: 900 clamp(3.5rem,13vw,11rem)/1 var(--display); text-transform: uppercase; color: transparent; -webkit-text-stroke: 2px #b8aaf0; }
+.foot-row { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 1.5rem; }
+.foot-row a { color: #d9d3f5; }
+</style>
+
+<footer class="site-foot" id="contact">
+  <div class="connect">
+    <div>
+      <h2>Let’s connect</h2>
+      <p>Curious how I made this page? Come peek at my code on GitHub.</p>
+    </div>
+    <div class="buttons">
+      <a class="pill" href="https://github.com/lckyVcky">Visit my GitHub</a>
+      <!-- change this link to your website's repository -->
+      <a class="pill" href="https://github.com/lckyVcky?tab=repositories">View my repositories</a>
+    </div>
+  </div>
+
+  <div class="foot-dark">
+    <p class="big-name">Veolia Iram</p>
+    <div class="foot-row">
+      <span>© 2026 Veolia Iram</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+</template>
+<script>
+/* swaps in the new footer and removes the Socials row */
+document.querySelector("footer").replaceWith(document.getElementById("newFooter").content);
+document.querySelectorAll("#about dt").forEach(dt => {
+  if (dt.textContent === "Socials") { dt.nextElementSibling.remove(); dt.remove(); }
+});
+</script>
