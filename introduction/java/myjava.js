@@ -61,30 +61,30 @@ tb.onclick = () => {
 /* ===== MUSIC: artist grid + popup + bottom player (YouTube) ===== */
 (() => {
 /* ---------- EDIT YOUR STUFF HERE ---------- */
-const CLIP_SECONDS = 60;   // how long each song plays. 0 = full song
+const CLIP_SECONDS = 100;   // how long each song plays. 0 = full song
 // One song per line:   Song title | YouTube link (or just the ID) | start second (optional)
 // A song with no link yet shows greyed out in the popup. Add "| link" to make it playable.
 // Lines starting with // are ignored. To add an artist, copy one { ... } block.
 const ARTISTS = [
   { name: "aespa", photo: "aespa.jpeg", songs: `
-    kiss n tell |
-    drama |
-    whiplash |
-    lemonade |
-    armageddon |
+    kiss n tell | https://www.youtube.com/watch?v=inxzQt78lOk
+    drama | https://www.youtube.com/watch?v=D8VEhcPeSlc
+    whiplash | https://www.youtube.com/watch?v=jWQx2f-CErU
+    lemonade | https://www.youtube.com/watch?v=83C3TZ4Zm_o
+    armageddon | https://www.youtube.com/watch?v=nFYwcndNuOY
   `},
   { name: "Ariana Grande", photo: "ariana.jpeg", songs: `
-    positions |
-    7 rings |
-    hate that I made you love me |
-    supernatural |
-    love me harder |
-    the boy is mine |
-    we can’t be friends |
+    positions | https://www.youtube.com/watch?v=lzlg0e7MvYI
+    7 rings | https://youtu.be/QYh6mYIJG2Y?si=c7sHblVosy26H1O4
+    hate that I made you love me | https://youtu.be/v1t4MTqdfyI?si=niyAb-lSUiGvhiWf
+    supernatural | https://youtu.be/hKwizc5nsWY?si=dGsop0XgIb0O_-nd
+    love me harder | https://www.youtube.com/watch?v=uvXtC13GlxQ
+    the boy is mine | https://youtu.be/KwRxeZ9Ro24?si=_gsLdTecrumcwWv0
+    we can’t be friends | https://youtu.be/KNtJGQkC-WI?si=7MA7edYD-G0jX0UW
   `},
   { name: "Adela", photo: "adelaprima.jpeg", songs: `
-    Ain’t in LA |
-    Nicole Kidman |
+    Ain’t in LA | https://www.youtube.com/watch?v=0ijm2Xui5N8
+    Nicole Kidman | https://www.youtube.com/watch?v=3sB4Iv_tM7U
   `},
   { name: "IVE", photo: "iverevive.jpeg", songs: `
     Looks Can Kill | vL4y-ZuKzZs
@@ -92,21 +92,21 @@ const ARTISTS = [
     BLACKHOLE | 1Lmy7qwmSMc
     BANG BANG | 9qkpcLK422o
     ATTITUDE | 07EzMbVH3QE
-    REBEL HEART |
-    HEYA |
+    REBEL HEART | https://www.youtube.com/watch?v=pY7Kzkpbll0
+    HEYA | https://www.youtube.com/watch?v=F2Ib564MBFo
   `},
   { name: "NIKI", photo: "nikinicole.jpeg", songs: `
-    back burner |
-    Anaheim |
-    autumn |
-    milk teeth |
-    the apartment we won’t share |
-    la la lost you |
+    back burner | https://www.youtube.com/watch?v=BIAlNtIhajM
+    Anaheim | https://youtu.be/XAJyKHFe0ME?si=68T7Wl8P_pc0LuuX
+    autumn | https://www.youtube.com/watch?v=VYlxWJMNySw
+    milk teeth | https://youtu.be/cirZ3Xlplio?si=M2-01lJpvcyG3LsV
+    the apartment we won’t share | https://youtu.be/GNQphbGu5xM?si=tyjLVfs8aMyJBQw0
+    la la lost you | https://www.youtube.com/watch?v=gzwISf_1T4A
   `},
-  { name: "RAPPROJECTSIX", photo: "raprojectsix.jpeg", songs: `
-    eyes can’t lie |
-    baby 123 |
-    alabang |
+  { name: "RAPROJECTSIX", photo: "raprojectsix.jpeg", songs: `
+    eyes can’t lie | https://youtu.be/XjqRx5COSTA?si=olqgtGGiqx-XrSSg
+    baby 123 | https://youtu.be/Os4WFOsJE_I?si=rROBm2Pub5luShri
+    alabang | https://youtu.be/c1gtzwJydhM?si=GQLt3H-fHTM3tuOr
   `},
 ];
 /* ------------------------------------------ */
