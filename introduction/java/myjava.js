@@ -63,31 +63,65 @@ tb.onclick = () => {
 /* ---------- EDIT YOUR STUFF HERE ---------- */
 const CLIP_SECONDS = 60;   // how long each song plays. 0 = full song
 // One song per line:   Song title | YouTube link (or just the ID) | start second (optional)
+// A song with no link yet shows greyed out in the popup. Add "| link" to make it playable.
 // Lines starting with // are ignored. To add an artist, copy one { ... } block.
 const ARTISTS = [
-  { name: "IVE", photo: "IVE.jpeg", songs: `
-    LOVE DIVE | https://youtu.be/Y8JFxS1HlDo
-    BANG BANG | 9qkpcLK422o
-    BLACKHOLE | 1Lmy7qwmSMc
+  { name: "aespa", photo: "aespa.jpeg", songs: `
+    kiss n tell |
+    drama |
+    whiplash |
+    lemonade |
+    armageddon |
+  `},
+  { name: "Ariana Grande", photo: "ariana.jpeg", songs: `
+    positions |
+    7 rings |
+    hate that I made you love me |
+    supernatural |
+    love me harder |
+    the boy is mine |
+    we can’t be friends |
+  `},
+  { name: "Adela", photo: "adelaprima.jpeg", songs: `
+    Ain’t in LA |
+    Nicole Kidman |
+  `},
+  { name: "IVE", photo: "iverevive.jpeg", songs: `
     Looks Can Kill | vL4y-ZuKzZs
+    LOVE DIVE | Y8JFxS1HlDo
+    BLACKHOLE | 1Lmy7qwmSMc
+    BANG BANG | 9qkpcLK422o
     ATTITUDE | 07EzMbVH3QE
-    // HEYA | PASTE_LINK_HERE
+    REBEL HEART |
+    HEYA |
   `},
-  { name: "BESTie", photo: "BESTIE.jpeg", songs: `
-    Love Options | kBvCCRnp8ZM
+  { name: "NIKI", photo: "nikinicole.jpeg", songs: `
+    back burner |
+    Anaheim |
+    autumn |
+    milk teeth |
+    the apartment we won’t share |
+    la la lost you |
   `},
-  // { name: "Ashley Sienna", photo: "ASHLEY.jpeg", songs: `
-  //   fairies | PASTE_LINK_HERE | 45
-  // `},
+  { name: "RAPPROJECTSIX", photo: "raprojectsix.jpeg", songs: `
+    eyes can’t lie |
+    baby 123 |
+    alabang |
+  `},
 ];
 /* ------------------------------------------ */
 
 /* (no need to edit below: turns the lines above into songs) */
 const ytId = v => (v.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/) || [, v])[1];
 ARTISTS.forEach(a => {
+  a.pending = [];   // songs that don't have a link yet
   a.songs = a.songs.split("\n").map(l => l.trim()).filter(l => l && !l.startsWith("//")).map(l => {
-    const [title, link, start] = l.split("|").map(x => x.trim());
+    const [title, link = "", start] = l.split("|").map(x => x.trim());
     return { title, id: ytId(link), start: +start || 0 };
+  }).filter(sg => {
+    if (/^[\w-]{11}$/.test(sg.id)) return true;
+    a.pending.push(sg.title);
+    return false;
   });
 });
 
@@ -103,7 +137,7 @@ ARTISTS.forEach((a, i) => {
   b.innerHTML = '<span class="aph"></span><b></b><small></small>';
   b.querySelector(".aph").style.backgroundImage = `url("${a.photo}")`;
   b.querySelector("b").textContent = a.name;
-  b.querySelector("small").textContent = a.songs.length + " song" + (a.songs.length === 1 ? "" : "s");
+  b.querySelector("small").textContent = (a.songs.length + a.pending.length) + " song" + (a.songs.length + a.pending.length === 1 ? "" : "s");
   b.onclick = () => openArtist(i);
   grid.appendChild(b);
 });
@@ -144,7 +178,7 @@ function openArtist(i) {
   const a = ARTISTS[i];
   $("mzCover").style.backgroundImage = `url("${a.photo}")`;
   $("mzName").textContent = a.name;
-  $("mzMeta").textContent = a.songs.length + " songs I like";
+  $("mzMeta").textContent = (a.songs.length + a.pending.length) + " songs I like";
   const list = $("mzList");
   list.innerHTML = "";
   a.songs.forEach((s, n) => {
@@ -159,6 +193,10 @@ function openArtist(i) {
     li.appendChild(b);
     list.appendChild(li);
   });
+  a.pending.forEach(t => {
+    const li = el("li", "mz-todo", t + "  (no link yet)");
+    list.appendChild(li);
+  });
   markRows();
   $("mzOverlay").hidden = false;
   document.body.style.overflow = "hidden";
@@ -168,7 +206,7 @@ function closeArtist() { $("mzOverlay").hidden = true; document.body.style.overf
 $("mzClose").onclick = closeArtist;
 $("mzOverlay").addEventListener("click", e => { if (e.target.id === "mzOverlay") closeArtist(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeArtist(); });
-$("mzPlayAll").onclick = () => playList(shown, 0);
+$("mzPlayAll").onclick = () => { if (ARTISTS[shown].songs.length) playList(shown, 0); };
 
 /* ----- YouTube player ----- */
 let yt, ready = false, pending = null, queue = [], qi = 0, qArtist = -1, timer;
@@ -254,11 +292,19 @@ $("bpClose").onclick = () => {
 //   add the word  fav  at the end to put it under "favourites"
 // Lines starting with // are ignored.
 const MEDIA = `
-  anime | Hunter x Hunter | completed | img/hxh.jpeg | fav
-  anime | One Punch Man | completed | img/opm.jpeg
-  anime | Dr. Stone | watching | img/drstone.jpeg
-  movie | Your Movie Title | completed | img/movie1.jpeg
-  book  | Your Book Title | reading | img/book1.jpeg
+  // status is blank for now: fill the 3rd part in (watching / completed / on-hold / dropped / plan to watch)
+  // add "| fav" at the end of a line for favourites
+  anime | Yumeiro Patissiere | | yumeiropatissiere.jpeg
+  anime | Black Butler | | blackbutler.jpeg
+  anime | Bungo Stray Dogs | | bsd.jpeg
+  anime | The Case Study of Vanitas | | vanitas.jpeg
+  anime | Pandora Hearts | | pandora.jpeg
+  anime | The Lord of Mysteries | | lotm.jpeg
+  anime | Moriarty the Patriot | | moriarty.jpeg
+  anime | The Promised Neverland | | promiseneverland.jpeg
+  anime | Violet Evergarden | | violet.jpeg
+  anime | Castlevania | | castlevania.jpeg
+  anime | Link Click | | linkclick.jpeg
 `;
 /* ------------------------------------------ */
 
