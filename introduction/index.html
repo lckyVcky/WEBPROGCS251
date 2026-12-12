@@ -443,13 +443,16 @@ const section = make(`
 </section>`);
 main.appendChild(section);
 
-RECEIVED.forEach(note => {
+function addCard(note) {
   const card = make('<article class="card"><b></b><small></small><p></p></article>');
   card.querySelector("b").textContent = note.name;
   card.querySelector("small").textContent = note.category + " • " + note.date;
   card.querySelector("p").textContent = note.text;
-  document.getElementById("wall").appendChild(card);
-});
+  document.getElementById("wall").prepend(card);       // newest on top
+}
+let posted = [];                                       // notes posted from this browser
+try { posted = JSON.parse(localStorage.getItem("myNotes")) || []; } catch {}
+[...RECEIVED, ...posted].forEach(addCard);
 
 const env = document.getElementById("noteBtn"), letter = document.getElementById("letter");
 let last = -1;
@@ -469,14 +472,26 @@ const form = document.getElementById("fbForm"), status = document.getElementById
 form.addEventListener("keydown", e => e.stopPropagation());   // arrows shouldn't move your carousel
 form.addEventListener("submit", async e => {
   e.preventDefault();
-  if (FORM_URL.includes("YOUR_ID")) { status.textContent = "The message box isn't set up yet."; return; }
-  status.textContent = "Sending…";
+  const data = new FormData(form);
+  const note = {
+    name: data.get("name").trim() || "Anonymous",
+    category: data.get("category"),
+    date: new Date().toLocaleDateString("en-US", { month: "short", year: "numeric" }),
+    text: data.get("message").trim()
+  };
+  if (!note.text) return;
+  addCard(note);                                        // shows up beside the form right away
+  document.getElementById("wall").scrollTop = 0;
+  posted.push(note);
+  try { localStorage.setItem("myNotes", JSON.stringify(posted)); } catch {}
+  form.reset();
+  status.textContent = "Posted ♡";
+  if (FORM_URL.includes("YOUR_ID")) return;             // no email copy until you add your link
   try {
-    const res = await fetch(FORM_URL, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+    const res = await fetch(FORM_URL, { method: "POST", body: data, headers: { Accept: "application/json" } });
     if (!res.ok) throw new Error();
-    form.reset();
-    status.textContent = "Message sent. Thank you ♡";
-  } catch { status.textContent = "Couldn't send it. Please try again."; }
+    status.textContent = "Posted and sent to me ♡";
+  } catch { status.textContent = "Posted here, but it couldn't be sent to me."; }
 });
 
 /* 4. soft shadow that follows the cursor */
