@@ -165,7 +165,8 @@
     </div>
     <div class="buttons">
       <a class="pill" href="https://github.com/lckyVcky">Visit my GitHub</a>
-      <a class="pill" href="https://github.com/lckyVcky/WEBPROGCS251">View my repository</a>
+      <!-- change this link to your website's repository -->
+      <a class="pill" href="https://github.com/lckyVcky?tab=repositories">View my repositories</a>
     </div>
   </div>
 
@@ -207,6 +208,7 @@
 </aside>
 
 <script>
+/* ---- 3D photo carousel ---- */
 const slides = [...document.querySelectorAll(".slide")];
 const dots = document.getElementById("dots");
 const count = document.getElementById("count");
@@ -248,6 +250,7 @@ stage.addEventListener("wheel", e => {
 }, { passive: true });
 render();
 
+/* ---- Theme toggle ---- */
 const root = document.documentElement, tb = document.getElementById("themeBtn");
 tb.onclick = () => {
   const dark = root.dataset.theme !== "dark";
@@ -255,13 +258,15 @@ tb.onclick = () => {
   tb.textContent = dark ? "Light mode" : "Dark mode";
 };
 
+/* ---- Music player (iTunes Search API, 30-second previews) ---- */
 const $ = id => document.getElementById(id);
 const player = $("player"), audio = $("audio"), playBtn = $("playBtn"), prog = $("prog");
 const statusEl = $("status");
 
+// YOUR SONGS: "song name + artist", in quotes, separated by commas
 const playlist = [
   "Love Options BESTie",
-  "Ain't in LA Adela", /* hey */
+  "Ain't in LA Adela",
 ];
 let idx = 0;
 function songOfTheDayIndex() {
@@ -344,9 +349,23 @@ loadSong(playlist[idx]);
 .banner:hover .track { animation-play-state: paused; }
 @keyframes slide { to { transform: translateX(-50%); } }
 
-.letter { margin-top: 1.25rem; max-width: 40ch; padding: 1.5rem; background: var(--card); border: 1px dashed var(--ink); border-radius: .5rem; font: italic 500 1.3rem/1.5 var(--serif); }
+.post { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px,1fr)); gap: 1.5rem; align-items: start; }
+.post h2 { font-size: 1.8rem; }
+.open-side { text-align: center; }
+.envelope { position: relative; width: min(340px,100%); aspect-ratio: 3 / 2; margin: 11rem auto 0; display: block; border: 0; border-radius: .5rem; cursor: pointer; perspective: 800px; background: #b8aaf0; color: var(--ink); }
+.envelope::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: .5rem; background: #d9d3f5; clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%); }
+.flap { position: absolute; inset: 0 0 45% 0; z-index: 3; background: #e8e4fb; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .5s, z-index 0s .25s; }
+.open .flap { transform: rotateX(180deg); z-index: 0; }
+/* the words start hidden inside the pocket, then rise out of the top */
+.letter { position: absolute; left: 0; right: 0; bottom: 10%; z-index: 1; font: italic 500 1.4rem/1.4 var(--serif); opacity: 0; scale: .6; transition: bottom .3s, scale .3s, opacity .3s; }
+.open .letter { bottom: 112%; scale: 1; opacity: 1; transition: bottom .9s .35s, scale .9s .35s, opacity .4s .35s; }
+.seal { position: absolute; z-index: 4; left: 50%; top: 55%; translate: -50% -50%; width: 3.2rem; height: 3.2rem; border-radius: 50%; background: #454791; color: #f3f0fe; display: grid; place-items: center; font-size: 1.3rem; transition: opacity .3s; }
+.open .seal { opacity: 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: 1.25rem; }
+.wall { display: grid; gap: 1rem; max-height: 32rem; overflow: auto; }
+.wall small { display: block; font: .65rem var(--mono); color: var(--ink-soft); margin-bottom: .6rem; }
 #fbForm { display: grid; gap: .7rem; max-width: 460px; justify-items: start; }
-#fbForm input, #fbForm textarea { width: 100%; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--card); color: var(--ink); font: inherit; }
+#fbForm input, #fbForm textarea, #fbForm select { width: 100%; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--paper); color: var(--ink); font: inherit; }
 
 .glow { position: fixed; top: -110px; left: -110px; width: 220px; height: 220px; border-radius: 50%; pointer-events: none; z-index: 40;
   background: radial-gradient(circle, rgba(150,130,240,.35), transparent 70%); opacity: 0; transition: opacity .3s; }
@@ -366,6 +385,11 @@ const NOTES = [
   "Take a break. The bug will wait for you.",
   "You deserve a little treat today.",
   "If nobody told you yet: you're doing okay.",
+];
+// Letters people sent you that you want to show on the page (paste them here)
+const RECEIVED = [
+  { name: "Sample friend", category: "Design", date: "Dec 2026", text: "Your website is so cute!" },
+  { name: "Sample classmate", category: "Just saying hi", date: "Dec 2026", text: "Good luck on your finals, Olah." },
 ];
 const GLOW_ON = [".hero", "#about", "#friends", "#note"];   // where the cursor shadow appears
 const FORM_URL = "https://formspree.io/f/YOUR_ID";          // paste your own link
@@ -388,31 +412,57 @@ for (let half = 0; half < 2; half++) {
 }
 hero.after(banner);
 
-/* 2 + 3. random note and feedback box */
+/* 2 + 3. envelope, letter writing and the wall of letters */
 const section = make(`
 <section class="block" id="note">
-  <h2>A note for you</h2>
-  <button class="pill" id="noteBtn" type="button">Open a note ✉</button>
-  <p class="letter" id="letter" aria-live="polite" hidden></p>
-  <h3 class="sub-h">Leave me a message</h3>
-  <form id="fbForm">
-    <input name="name" placeholder="Your name (optional)" aria-label="Your name">
-    <textarea name="message" rows="4" placeholder="Say something nice, or tell me what to fix" aria-label="Your message" required></textarea>
-    <button class="pill" type="submit">Send message</button>
-    <p id="fbStatus" aria-live="polite"></p>
-  </form>
+  <div class="post">
+    <div class="open-side">
+      <h2>Open a letter</h2>
+      <button class="envelope" id="noteBtn" type="button" >
+        <span class="letter" id="letter" aria-live="polite"></span><span class="flap"></span><span class="seal">♡</span>
+      </button>
+      <p class="lead" id="hint">Tap the envelope.</p>
+    </div>
+    <div>
+      <h2>Write me a letter</h2>
+      <form id="fbForm" class="card">
+        <input name="name" placeholder="Your name (optional)" aria-label="Your name">
+        <select name="category" aria-label="Category">
+          <option>Design</option><option>Suggestion</option><option>Just saying hi</option>
+        </select>
+        <textarea name="message" rows="6" placeholder="Dear Olah…" aria-label="Your letter" required></textarea>
+        <button class="pill" type="submit">Send letter</button>
+        <p id="fbStatus" aria-live="polite"></p>
+      </form>
+    </div>
+    <div>
+      <h2>Notes for me</h2>
+      <div class="wall" id="wall"></div>
+    </div>
+  </div>
 </section>`);
 main.appendChild(section);
 
+RECEIVED.forEach(note => {
+  const card = make('<article class="card"><b></b><small></small><p></p></article>');
+  card.querySelector("b").textContent = note.name;
+  card.querySelector("small").textContent = note.category + " • " + note.date;
+  card.querySelector("p").textContent = note.text;
+  document.getElementById("wall").appendChild(card);
+});
+
+const env = document.getElementById("noteBtn"), letter = document.getElementById("letter");
 let last = -1;
-document.getElementById("noteBtn").onclick = e => {
+env.onclick = () => {
   let n;
   do n = Math.floor(Math.random() * NOTES.length); while (n === last && NOTES.length > 1);
   last = n;
-  const letter = document.getElementById("letter");
-  letter.textContent = NOTES[n];
-  letter.hidden = false;
-  e.target.textContent = "Open another ✉";
+  env.classList.remove("open");
+  setTimeout(() => {
+    letter.textContent = NOTES[n];
+    env.classList.add("open");
+    document.getElementById("hint").textContent = "Tap again for another one.";
+  }, 350);
 };
 
 const form = document.getElementById("fbForm"), status = document.getElementById("fbStatus");
