@@ -25,7 +25,7 @@ img { max-width: 100%; display: block; }
 .hero-nav ul { display: flex; gap: .5rem; list-style: none; padding: 0; flex-wrap: wrap; }
 .hero .pill:hover { background: #f3f0fe; color: #131228; }
 .portrait { justify-self: center; align-self: end; width: min(480px, 90vw); height: 90vh;
-  background: url("PROPAYL.jpeg") center bottom / contain no-repeat;
+  background: url("../PROPAYL.jpeg") center bottom / contain no-repeat;
   -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 98%);
           mask-image: linear-gradient(to bottom, #000 55%, transparent 98%); }
 .name { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 clamp(1rem,4vw,3rem) 4vh; font: 900 clamp(5rem,22vw,20rem)/.82 var(--display); text-transform: uppercase; color: var(--sage); pointer-events: none; z-index: 2; }
@@ -136,6 +136,7 @@ footer nav { display: flex; gap: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, .slide { transition: none !important; animation: none !important; } }
 
+/* ===== new stuff: footer, banner, letters, background, lace ===== */
 .site-foot { display: block; padding: 0; border: 0; font: 400 .9rem var(--body); }
 .connect { margin: clamp(2rem,6vw,4rem) clamp(1rem,8vw,8rem); padding: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem;
   background: var(--card); border: 2px solid var(--ink); border-left: 12px solid #b8aaf0; box-shadow: 12px 12px 0 #454791; }
@@ -184,11 +185,12 @@ body { background-color: var(--paper);
 main > section.explore, main > section.block { margin: 1.75rem clamp(.75rem,4vw,3.5rem); background: var(--card);
   border: 8px solid var(--card); border-radius: 1.5rem; outline: 2px dashed #b8aaf0; outline-offset: -2px; box-shadow: 0 8px 30px rgba(69,71,145,.14); }
 main > section.explore { padding-top: .5rem; }
-/* scalloped lace down both sides (wide screens only) */
+/* lace border from lace.jpeg: starts below the top section (wide screens only) */
+:root { --lace-width: 36px; }
 @media (min-width: 900px) {
-  body::before, body::after { content: ""; position: fixed; top: 0; bottom: 0; width: 28px; z-index: 30; pointer-events: none;
-    background: radial-gradient(circle, #b8aaf0 3px, transparent 4px) center / 100% 26px,
-                radial-gradient(circle, var(--lace) 13px, transparent 14px) center / 100% 24px; }
-  body::before { left: 0; }
-  body::after { right: 0; }
+  main, .site-foot { position: relative; }
+  main::before, main::after, .site-foot::before, .site-foot::after { content: ""; position: absolute; top: 0; bottom: 0; width: var(--lace-width); z-index: 30; pointer-events: none;
+    background: url("../lace.jpeg") top center / 100% auto repeat-y; }
+  main::before, .site-foot::before { left: 0; }
+  main::after, .site-foot::after { right: 0; transform: scaleX(-1); }
 }
