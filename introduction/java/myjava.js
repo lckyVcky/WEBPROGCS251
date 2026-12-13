@@ -308,7 +308,7 @@ const MEDIA = `
   // manga
   manga | Haikyuu | still reading | haikyuu.jpeg
   manga | Nana | still reading | nana.jpeg
-  manga | The Witch and the Beast | still reading | witchandthebeast.jpeg
+  manga | The Witch and the Beast | still reading | witchandbeast.jpeg
   manga | Jujutsu Kaisen | still reading | jjk.jpeg
   manga | My Happy Marriage | finished | happymariage.jpeg
   manga | Ouran High School Host Club | finished | hikaru.jpeg
