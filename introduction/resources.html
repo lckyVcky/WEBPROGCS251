@@ -1,1 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resources &amp; Credits</title>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Playfair+Display:wght@500&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/mystyle.css?version=5">
+  <style>
+body { padding: 0 1rem 4rem; }
+.res-wrap { max-width: 820px; margin: 0 auto; }
+.res-top { position: sticky; top: 0; display: flex; justify-content: flex-end; padding: 1rem 0; }
+.res-top button { background: var(--card); }
+.res-top button:hover { background: var(--ink); }
+.res-wrap h2 { font: 500 clamp(2.2rem,6vw,3.5rem)/1.1 var(--serif); }
+.res-wrap h3 { font: 500 1.6rem var(--serif); margin: 2.5rem 0 1rem; }
+.res-wrap article { background: var(--card); border: 2px dashed #b8aaf0; border-radius: 1rem; padding: 1.1rem 1.4rem; margin-bottom: .8rem; }
+.res-wrap article p { color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="res-wrap">
+    <div class="res-top"><a class="pill" id="back" href="index.html">← Back to main page</a></div>
+    <h2 id="resTitle">Resources &amp; Credits</h2>
+    <p>The tools used to build this website, with links and credits.</p>
 
+    <h3>Fonts</h3>
+    <article><b>Big Shoulders Display, Figtree, Playfair Display, Space Mono</b>
+      <p>Loaded from <a href="https://fonts.google.com" target="_blank" rel="noopener">Google Fonts</a>.</p></article>
+
+    <h3>Code and libraries</h3>
+    <article><b>HTML, CSS and JavaScript</b>
+      <p>Layout made with Flexbox and Grid, with a lavender theme and light and dark modes.</p></article>
+    <article><b>Vue.js 3.5.13</b>
+      <p>Runs the watchlist and shelf, loaded from the jsDelivr CDN. <a href="https://vuejs.org" target="_blank" rel="noopener">vuejs.org</a></p></article>
+    <article><b>YouTube IFrame Player API</b>
+      <p>Plays the songs and provides video thumbnails. <a href="https://developers.google.com/youtube/iframe_api_reference" target="_blank" rel="noopener">API reference</a></p></article>
+    <article><b>Formspree</b>
+      <p>Sends visitor letters to my email. <a href="https://formspree.io" target="_blank" rel="noopener">formspree.io</a></p></article>
+    <article><b>Claude by Anthropic</b>
+      <p>AI assistant that helped write and fix parts of the code.</p></article>
+
+    <h3>Images and music</h3>
+    <article><b>Photos</b>
+      <p>Personal photos of me and my friends.</p></article>
+    <article><b>Games, anime, manga and music</b>
+      <p>Screenshots, cover art, artist photos and songs belong to their respective owners. Used for a school project.</p></article>
+
+    <h3>Full document</h3>
+    <article><a href="https://asiapacificcollege-my.sharepoint.com/:w:/g/personal/vriram_student_apc_edu_ph/IQBWkUgbonDTTa2F8-_9kV4aAWAEx5gnAmK7NWl_jfWNZnw?e=uDExQI" target="_blank" rel="noopener">Resources and Credits.docx</a></article>
+  </div>
+<script>
+if (location.search === "?dark") document.documentElement.dataset.theme = "dark";
+// when shown inside index.html, "Back" just closes the panel
+document.getElementById("back").onclick = e => {
+  if (window.self === window.top) return;
+  e.preventDefault();
+  parent.postMessage("closeResources", "*");
+};
+</script>
+</body>
+</html>
