@@ -182,13 +182,17 @@
   <div class="foot-dark">
     <p class="big-name">Veolia Iram</p>
     <div class="foot-row">
-      <div class="foot-row">
-  <span>© 2026 Veolia Iram</span>
-  <a href="https://asiapacificcollege-my.sharepoint.com/:w:/g/personal/vriram_student_apc_edu_ph/IQBWkUgbonDTTa2F8-_9kV4aAWAEx5gnAmK7NWl_jfWNZnw?e=uDExQI" target="_blank" rel="noopener">Resources and Credits ↗</a>
-  <a href="#top">Back to top ↑</a>
+      <span>© 2026 Veolia Iram</span>
+      <a href="#" onclick="const d=document.getElementById('resources'); d.querySelector('iframe').src='resources.html'+(document.documentElement.dataset.theme==='dark'?'?dark':''); d.showModal(); return false;">Resources and Credits</a>
+      <a href="#top">Back to top ↑</a>
     </div>
   </div>
 </footer>
+
+<dialog id="resources" style="width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0">
+  <iframe title="Resources and Credits" style="width:100%;height:100%;border:0;display:block"></iframe>
+</dialog>
+<script>addEventListener("message", e => { if (e.data === "closeResources") document.getElementById("resources").close(); });</script>
 
 <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
 <script src="java/myjava.js"></script>
