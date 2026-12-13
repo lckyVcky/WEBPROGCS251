@@ -1,12 +1,3 @@
-/* =====================================================
-   myjava.js  —  all the JavaScript for the site
-   1. Photo carousel + dark mode
-   2. Music (artists, popup, player)      <- edit ARTISTS
-   3. Watchlist gallery (Vue 3: anime/manga/...) <- edit MEDIA
-   4. Banner, letters, cursor glow        <- edit BANNER / NOTES / RECEIVED
-   ===================================================== */
-
-/* ============ 1. CAROUSEL + THEME ============ */
 const slides = [...document.querySelectorAll(".slide")];
 const dots = document.getElementById("dots");
 const count = document.getElementById("count");
@@ -48,7 +39,7 @@ stage.addEventListener("wheel", e => {
 }, { passive: true });
 render();
 
-/* ---- Theme toggle ---- */
+
 const root = document.documentElement, tb = document.getElementById("themeBtn");
 tb.onclick = () => {
   const dark = root.dataset.theme !== "dark";
@@ -57,14 +48,10 @@ tb.onclick = () => {
 };
 
 
-/* ============ 2. MUSIC ============ */
-/* ===== MUSIC: artist grid + popup + bottom player (YouTube) ===== */
+
 (() => {
-/* ---------- EDIT YOUR STUFF HERE ---------- */
-const CLIP_SECONDS = 100;   // how long each song plays. 0 = full song
-// One song per line:   Song title | YouTube link (or just the ID) | start second (optional)
-// A song with no link yet shows greyed out in the popup. Add "| link" to make it playable.
-// Lines starting with // are ignored. To add an artist, copy one { ... } block.
+const CLIP_SECONDS = 100;   
+   
 const ARTISTS = [
   { name: "aespa", photo: "aespa.jpeg", songs: `
     kiss n tell | https://www.youtube.com/watch?v=inxzQt78lOk
@@ -109,12 +96,10 @@ const ARTISTS = [
     alabang | https://youtu.be/c1gtzwJydhM?si=GQLt3H-fHTM3tuOr
   `},
 ];
-/* ------------------------------------------ */
 
-/* (no need to edit below: turns the lines above into songs) */
 const ytId = v => (v.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/) || [, v])[1];
 ARTISTS.forEach(a => {
-  a.pending = [];   // songs that don't have a link yet
+  a.pending = [];   
   a.songs = a.songs.split("\n").map(l => l.trim()).filter(l => l && !l.startsWith("//")).map(l => {
     const [title, link = "", start] = l.split("|").map(x => x.trim());
     return { title, id: ytId(link), start: +start || 0 };
@@ -129,7 +114,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const fmt = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
 const thumb = id => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 
-/* ----- build the grid ----- */
+
 const grid = document.getElementById("artists");
 ARTISTS.forEach((a, i) => {
   const b = el("button", "artist");
@@ -142,7 +127,7 @@ ARTISTS.forEach((a, i) => {
   grid.appendChild(b);
 });
 
-/* ----- build popup + player ----- */
+
 document.body.insertAdjacentHTML("beforeend", `
 <div class="mz-overlay" id="mzOverlay" hidden>
   <div class="mz-box" role="dialog" aria-modal="true" aria-labelledby="mzName">
@@ -171,7 +156,7 @@ document.body.insertAdjacentHTML("beforeend", `
 </aside>`);
 const $ = id => document.getElementById(id);
 
-/* ----- popup ----- */
+
 let shown = 0;
 function openArtist(i) {
   shown = i;
@@ -208,7 +193,7 @@ $("mzOverlay").addEventListener("click", e => { if (e.target.id === "mzOverlay")
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeArtist(); });
 $("mzPlayAll").onclick = () => { if (ARTISTS[shown].songs.length) playList(shown, 0); };
 
-/* ----- YouTube player ----- */
+
 let yt, ready = false, pending = null, queue = [], qi = 0, qArtist = -1, timer;
 const tag = document.createElement("script");
 tag.src = "https://www.youtube.com/iframe_api";
@@ -225,7 +210,7 @@ window.onYouTubeIframeAPIReady = () => {
         if (e.data === S.PAUSED)  { $("bpPlay").textContent = "▶"; }
         if (e.data === S.ENDED)   { next(); }
       },
-      onError: () => next(),   // skip songs that can't be embedded
+      onError: () => next(),   
     },
   });
 };
@@ -282,15 +267,8 @@ $("bpClose").onclick = () => {
 };
 })();
 
-/* ============ 3. WATCHLIST GALLERY (Vue 3) ============ */
+
 (() => {
-/* ---------- EDIT YOUR STUFF HERE ---------- */
-// One item per line:   type | title | status | image file | fav (optional)
-//   type   = anime, manga, movie, or book
-//   status = watching, completed, on-hold, dropped, plan to watch   (anime / movies)
-//            still reading, finished, on-hold, dropped, plan to read (manga / books)
-//   add the word  fav  at the end to put it under "favourites"
-// Lines starting with // are ignored.
 const MEDIA = `
   // anime: status is blank for now, fill the 3rd part in
   anime | Yumeiro Patissiere | finished | yumeiropatissiere.jpeg
@@ -315,27 +293,26 @@ const MEDIA = `
   manga | Kaguya sama Love is War | finished | kaguya.jpeg
   manga | Fruits Basket | finished | fruitsbasket.jpeg
 `;
-/* ------------------------------------------ */
+
 
 const TYPE_LABEL = { anime: "anime", manga: "manga", movie: "movies", book: "books" };
 const STATUS_ORDER = ["watching", "still reading", "completed", "finished", "on-hold", "dropped", "plan to watch", "plan to read"];
 
-// turn the lines above into a list of items
+
 const items = MEDIA.split("\n").map(l => l.trim()).filter(l => l && !l.startsWith("//")).map(l => {
   const [type, title, status, img, fav] = l.split("|").map(x => x.trim());
   return { type: type.toLowerCase(), title, status: (status || "").toLowerCase(), img, fav: /fav/i.test(fav || "") };
 });
 
-if (!document.getElementById("mediaApp") || !window.Vue) return;   // Vue didn't load
+if (!document.getElementById("mediaApp") || !window.Vue) return;   
 const { createApp, ref, computed } = Vue;
 
 createApp({
   setup() {
-    const type = ref("all");      // which type tab is picked
-    const status = ref("all");    // which status tab is picked
-    const query = ref("");        // what's typed in the search box
+    const type = ref("all");   
+    const status = ref("all");  
+    const query = ref("");        
 
-    // tabs build themselves from whatever is in MEDIA
     const types = computed(() => ["all", ...Object.keys(TYPE_LABEL).filter(t => items.some(i => i.type === t))]);
     const statuses = computed(() => [
       "all",
@@ -343,7 +320,7 @@ createApp({
       ...(items.some(i => i.fav) ? ["favourites"] : []),
     ]);
 
-    // the list that is actually shown: updates by itself when a tab or the search changes
+   
     const shown = computed(() => items.filter(i =>
       (type.value === "all" || i.type === type.value) &&
       (status.value === "all" || (status.value === "favourites" ? i.fav : i.status === status.value)) &&
@@ -356,9 +333,8 @@ createApp({
 }).mount("#mediaApp");
 })();
 
-/* ============ 4. BANNER, LETTERS, CURSOR GLOW ============ */
+
 (() => {
-/* ============ EDIT YOUR STUFF HERE ============ */
 const BANNER = [
   "welcome to my little corner ♡",
   "currently learning web programming",
@@ -378,14 +354,14 @@ const RECEIVED = [
   { name: "Sample friend", category: "Design", date: "Dec 2026", text: "Your website is so cute!" },
   { name: "Sample classmate", category: "Just saying hi", date: "Dec 2026", text: "Good luck on your finals, Olah." },
 ];
-const GLOW_ON = [".hero", "#about", "#friends", "#note"];   // where the cursor shadow appears
-const FORM_URL = "https://formspree.io/f/YOUR_ID";          // paste your own link
-/* ============================================== */
+const GLOW_ON = [".hero", "#about", "#friends", "#note"];   
+const FORM_URL = "https://formspree.io/f/YOUR_ID";      
+
 
 const make = html => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; };
 const hero = document.querySelector(".hero"), main = document.querySelector("main");
 
-/* 1. moving banner (two identical halves = seamless loop) */
+
 const banner = make('<div class="banner"><div class="track"></div></div>');
 for (let half = 0; half < 2; half++) {
   const group = make("<div></div>");
@@ -399,7 +375,7 @@ for (let half = 0; half < 2; half++) {
 }
 hero.after(banner);
 
-/* 2 + 3. envelope, letter writing and the wall of letters */
+
 const section = make(`
 <section class="block" id="note">
   <div class="post">
@@ -435,9 +411,9 @@ function addCard(note) {
   card.querySelector("b").textContent = note.name;
   card.querySelector("small").textContent = note.category + " • " + note.date;
   card.querySelector("p").textContent = note.text;
-  document.getElementById("wall").prepend(card);       // newest on top
+  document.getElementById("wall").prepend(card);      
 }
-let posted = [];                                       // notes posted from this browser
+let posted = [];                                       
 try { posted = JSON.parse(localStorage.getItem("myNotes")) || []; } catch {}
 [...RECEIVED, ...posted].forEach(addCard);
 
@@ -456,7 +432,7 @@ env.onclick = () => {
 };
 
 const form = document.getElementById("fbForm"), status = document.getElementById("fbStatus");
-form.addEventListener("keydown", e => e.stopPropagation());   // arrows shouldn't move your carousel
+form.addEventListener("keydown", e => e.stopPropagation());   
 form.addEventListener("submit", async e => {
   e.preventDefault();
   const data = new FormData(form);
@@ -467,13 +443,13 @@ form.addEventListener("submit", async e => {
     text: data.get("message").trim()
   };
   if (!note.text) return;
-  addCard(note);                                        // shows up beside the form right away
+  addCard(note);                                        
   document.getElementById("wall").scrollTop = 0;
   posted.push(note);
   try { localStorage.setItem("myNotes", JSON.stringify(posted)); } catch {}
   form.reset();
   status.textContent = "Posted ♡";
-  if (FORM_URL.includes("YOUR_ID")) return;             // no email copy until you add your link
+  if (FORM_URL.includes("YOUR_ID")) return;             
   try {
     const res = await fetch(FORM_URL, { method: "POST", body: data, headers: { Accept: "application/json" } });
     if (!res.ok) throw new Error();
@@ -481,7 +457,7 @@ form.addEventListener("submit", async e => {
   } catch { status.textContent = "Posted here, but it couldn't be sent to me."; }
 });
 
-/* 4. soft shadow that follows the cursor */
+
 if (matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
   const glow = make('<div class="glow" aria-hidden="true"></div>');
   document.body.appendChild(glow);
