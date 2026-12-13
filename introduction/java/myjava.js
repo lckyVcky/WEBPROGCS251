@@ -293,25 +293,26 @@ $("bpClose").onclick = () => {
 // Lines starting with // are ignored.
 const MEDIA = `
   // anime: status is blank for now, fill the 3rd part in
-  anime | Yumeiro Patissiere | | yumeiropatissiere.jpeg
-  anime | Black Butler | | blackbutler.jpeg
-  anime | Bungo Stray Dogs | | bsd.jpeg
-  anime | The Case Study of Vanitas | | vanitas.jpeg
-  anime | Pandora Hearts | | pandora.jpeg
-  anime | The Lord of Mysteries | | lotm.jpeg
-  anime | Moriarty the Patriot | | moriarty.jpeg
-  anime | The Promised Neverland | | promiseneverland.jpeg
-  anime | Violet Evergarden | | violet.jpeg
-  anime | Castlevania | | castlevania.jpeg
-  anime | Link Click | | linkclick.jpeg
+  anime | Yumeiro Patissiere | finished | yumeiropatissiere.jpeg
+  anime | Black Butler | watching | blackbutler.jpeg
+  anime | Bungo Stray Dogs | finished | bsd.jpeg
+  anime | The Case Study of Vanitas | finished | vanitas.jpeg
+  anime | Pandora Hearts | finished | pandora.jpeg
+  anime | The Lord of Mysteries | watching | lotm.jpeg
+  anime | Moriarty the Patriot | finished | moriarty.jpeg
+  anime | The Promised Neverland | finished | promiseneverland.jpeg
+  anime | Violet Evergarden | finished | violet.jpeg
+  anime | Castlevania | watching | castlevania.jpeg
+  anime | Link Click | finished | linkclick.jpeg
 
   // manga
   manga | Haikyuu | still reading | haikyuu.jpeg
   manga | Nana | still reading | nana.jpeg
   manga | The Witch and the Beast | still reading | witchandbeast.jpeg
+  manga | The summer Hikaru Died | finished | hikaru.jpeg
   manga | Jujutsu Kaisen | still reading | jjk.jpeg
   manga | My Happy Marriage | finished | happymariage.jpeg
-  manga | Ouran High School Host Club | finished | hikaru.jpeg
+  manga | Kaguya sama Love is War | finished | kaguya.jpeg
   manga | Fruits Basket | finished | fruitsbasket.jpeg
 `;
 /* ------------------------------------------ */
