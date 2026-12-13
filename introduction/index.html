@@ -129,19 +129,40 @@
   </div>
 </section>
 
-<!-- MUSIC: the artists and songs are filled in by js/myjava.js (edit ARTISTS there) -->
+<!-- MUSIC: the artists and songs are filled in by java/myjava.js (edit ARTISTS there) -->
 <section class="block" id="music">
   <h2>⋆˚｡⋆୨୧˚ 𝓂𝓎 𝓂𝓊𝓈𝒾𝒸 ˚୨୧⋆｡˚⋆</h2>
   <p class="lead">tap an artist to see my fave songs from them ♡</p>
   <div class="artists" id="artists"></div>
 </section>
 
-<!-- WATCHLIST: the anime/movies/books are filled in by js/myjava.js (edit MEDIA there) -->
+<!-- WATCHLIST (Vue 3): the items come from MEDIA in java/myjava.js -->
 <section class="block" id="media">
   <h2>my watchlist &amp; shelf</h2>
-  <div id="mediaTabs"></div>
-  <p id="mediaCount"></p>
-  <div class="gallery" id="gallery"></div>
+
+  <div id="mediaApp" v-cloak>
+    <!-- type tabs: all / anime / manga ... -->
+    <div class="mtabs">
+      <button v-for="t in types" :key="t" type="button" :class="{ on: type === t }" @click="type = t">{{ label(t) }}</button>
+    </div>
+
+    <!-- status tabs: watching / still reading / finished ... -->
+    <div class="mtabs">
+      <button v-for="s in statuses" :key="s" type="button" :class="{ on: status === s }" @click="status = s">{{ s }}</button>
+    </div>
+
+    <input class="msearch" v-model="query" type="search" placeholder="search a title…" aria-label="Search titles">
+    <p id="mediaCount">{{ shown.length }} of {{ items.length }}</p>
+
+    <div class="gallery">
+      <figure class="stamp" v-for="i in shown" :key="i.type + i.title">
+        <img :src="i.img" :alt="i.title" loading="lazy">
+        <figcaption>{{ i.title }}</figcaption>
+        <span class="star" v-if="i.fav">★</span>
+      </figure>
+    </div>
+    <p class="lead" v-if="shown.length === 0">nothing here yet ♡</p>
+  </div>
 </section>
 </main>
 
@@ -167,6 +188,7 @@
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
 <script src="java/myjava.js"></script>
 </body>
 </html>
