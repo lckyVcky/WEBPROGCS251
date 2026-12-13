@@ -2,7 +2,7 @@
    myjava.js  —  all the JavaScript for the site
    1. Photo carousel + dark mode
    2. Music (artists, popup, player)      <- edit ARTISTS
-   3. Watchlist gallery (anime/movie/book) <- edit MEDIA
+   3. Watchlist gallery (Vue 3: anime/manga/...) <- edit MEDIA
    4. Banner, letters, cursor glow        <- edit BANNER / NOTES / RECEIVED
    ===================================================== */
 
@@ -282,18 +282,17 @@ $("bpClose").onclick = () => {
 };
 })();
 
-/* ============ 3. WATCHLIST GALLERY ============ */
-/* ===== MEDIA GALLERY: anime + movies + books ===== */
+/* ============ 3. WATCHLIST GALLERY (Vue 3) ============ */
 (() => {
 /* ---------- EDIT YOUR STUFF HERE ---------- */
 // One item per line:   type | title | status | image file | fav (optional)
-//   type   = anime, movie, or book
-//   status = watching, reading, completed, on-hold, dropped, plan to watch
+//   type   = anime, manga, movie, or book
+//   status = watching, completed, on-hold, dropped, plan to watch   (anime / movies)
+//            still reading, finished, on-hold, dropped, plan to read (manga / books)
 //   add the word  fav  at the end to put it under "favourites"
 // Lines starting with // are ignored.
 const MEDIA = `
-  // status is blank for now: fill the 3rd part in (watching / completed / on-hold / dropped / plan to watch)
-  // add "| fav" at the end of a line for favourites
+  // anime: status is blank for now, fill the 3rd part in
   anime | Yumeiro Patissiere | | yumeiropatissiere.jpeg
   anime | Black Butler | | blackbutler.jpeg
   anime | Bungo Stray Dogs | | bsd.jpeg
@@ -305,65 +304,55 @@ const MEDIA = `
   anime | Violet Evergarden | | violet.jpeg
   anime | Castlevania | | castlevania.jpeg
   anime | Link Click | | linkclick.jpeg
+
+  // manga
+  manga | Haikyuu | still reading | haikyuu.jpeg
+  manga | Nana | still reading | nana.jpeg
+  manga | The Witch and the Beast | still reading | witchandthebeast.jpeg
+  manga | Jujutsu Kaisen | still reading | jjk.jpeg
+  manga | My Happy Marriage | finished | happymariage.jpeg
+  manga | Ouran High School Host Club | finished | hikaru.jpeg
+  manga | Fruits Basket | finished | fruitsbasket.jpeg
 `;
 /* ------------------------------------------ */
 
-const TYPE_LABEL = { anime: "anime", movie: "movies", book: "books" };
-const STATUS_ORDER = ["watching", "reading", "completed", "on-hold", "dropped", "plan to watch"];
+const TYPE_LABEL = { anime: "anime", manga: "manga", movie: "movies", book: "books" };
+const STATUS_ORDER = ["watching", "still reading", "completed", "finished", "on-hold", "dropped", "plan to watch", "plan to read"];
 
+// turn the lines above into a list of items
 const items = MEDIA.split("\n").map(l => l.trim()).filter(l => l && !l.startsWith("//")).map(l => {
   const [type, title, status, img, fav] = l.split("|").map(x => x.trim());
   return { type: type.toLowerCase(), title, status: (status || "").toLowerCase(), img, fav: /fav/i.test(fav || "") };
 });
 
-const tabsBox = document.getElementById("mediaTabs"), gallery = document.getElementById("gallery"), countEl = document.getElementById("mediaCount");
-if (!tabsBox || !gallery) return;
-let type = "all", status = "all";
+if (!document.getElementById("mediaApp") || !window.Vue) return;   // Vue didn't load
+const { createApp, ref, computed } = Vue;
 
-function makeTabs(values, labelOf, current, onPick) {
-  const row = document.createElement("div");
-  row.className = "mtabs";
-  values.forEach(v => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = labelOf(v);
-    b.className = v === current ? "on" : "";
-    b.onclick = () => onPick(v);
-    row.appendChild(b);
-  });
-  return row;
-}
+createApp({
+  setup() {
+    const type = ref("all");      // which type tab is picked
+    const status = ref("all");    // which status tab is picked
+    const query = ref("");        // what's typed in the search box
 
-function render() {
-  const types = ["all", ...Object.keys(TYPE_LABEL).filter(t => items.some(i => i.type === t))];
-  const present = STATUS_ORDER.filter(s => items.some(i => i.status === s));
-  const statuses = ["all", ...present, ...(items.some(i => i.fav) ? ["favourites"] : [])];
+    // tabs build themselves from whatever is in MEDIA
+    const types = computed(() => ["all", ...Object.keys(TYPE_LABEL).filter(t => items.some(i => i.type === t))]);
+    const statuses = computed(() => [
+      "all",
+      ...STATUS_ORDER.filter(s => items.some(i => i.status === s)),
+      ...(items.some(i => i.fav) ? ["favourites"] : []),
+    ]);
 
-  tabsBox.innerHTML = "";
-  tabsBox.append(
-    makeTabs(types, t => TYPE_LABEL[t] || t, type, t => { type = t; render(); }),
-    makeTabs(statuses, s => s, status, s => { status = s; render(); })
-  );
+    // the list that is actually shown: updates by itself when a tab or the search changes
+    const shown = computed(() => items.filter(i =>
+      (type.value === "all" || i.type === type.value) &&
+      (status.value === "all" || (status.value === "favourites" ? i.fav : i.status === status.value)) &&
+      i.title.toLowerCase().includes(query.value.trim().toLowerCase())
+    ));
 
-  const shown = items.filter(i =>
-    (type === "all" || i.type === type) &&
-    (status === "all" || (status === "favourites" ? i.fav : i.status === status)));
-
-  gallery.innerHTML = "";
-  shown.forEach(i => {
-    const f = document.createElement("figure");
-    f.className = "stamp";
-    const img = document.createElement("img");
-    img.src = i.img; img.alt = i.title; img.loading = "lazy";
-    const cap = document.createElement("figcaption");
-    cap.textContent = i.title;
-    f.append(img, cap);
-    if (i.fav) { const s = document.createElement("span"); s.className = "star"; s.textContent = "★"; f.appendChild(s); }
-    gallery.appendChild(f);
-  });
-  if (countEl) countEl.textContent = shown.length + " of " + items.length;
-}
-render();
+    const label = t => TYPE_LABEL[t] || t;
+    return { items, type, status, query, types, statuses, shown, label };
+  },
+}).mount("#mediaApp");
 })();
 
 /* ============ 4. BANNER, LETTERS, CURSOR GLOW ============ */
